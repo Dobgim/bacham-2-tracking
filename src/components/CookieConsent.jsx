@@ -16,10 +16,7 @@ export default function CookieConsent() {
   });
 
   useEffect(() => {
-    // after the Christmas welcome pop-up (if it is showing) has been closed
-    const show = () => !getConsent() && !window.__wbxWelcomeOpen && setBar(true);
-    const t = setTimeout(show, 1800);
-    window.addEventListener('wbx:welcome-closed', show);
+    const t = setTimeout(() => !getConsent() && setBar(true), 1800);
     const onClick = (e) => {
       if (!e.target.closest?.('[data-cookie-settings]')) return;
       e.preventDefault();
@@ -28,7 +25,6 @@ export default function CookieConsent() {
     document.addEventListener('click', onClick);
     return () => {
       clearTimeout(t);
-      window.removeEventListener('wbx:welcome-closed', show);
       document.removeEventListener('click', onClick);
     };
   }, []);
@@ -95,7 +91,7 @@ export default function CookieConsent() {
             </div>
             <div className="wbxc-panel__body">
               <p className="wbxc-intro">
-                Choose which cookies WorldBridgeXpress may use. Necessary cookies are always on because the website needs
+                Choose which cookies Global Parcel Xpress may use. Necessary cookies are always on because the website needs
                 them to work.
               </p>
               {CATEGORIES.map((c) => (

@@ -26,7 +26,7 @@ import './pages.css';
  * rest is plain markup styled by pages.css.
  */
 
-const SITE = 'WorldBridgeXpress';
+const SITE = 'Global Parcel Xpress';
 
 function usePageMeta(title, description) {
   useEffect(() => {
@@ -318,7 +318,7 @@ const CONTACT_FAQS = [
 ];
 
 export function ContactPage() {
-  usePageMeta('Contact Us', `Contact ${SITE} for quotes, shipment support and partnerships. Email support@worldbridgexpress.com.`);
+  usePageMeta('Contact Us', `Contact ${SITE} for quotes, shipment support and partnerships. Email support@globalparcelxpress.com.`);
   const [s, setS] = useState({});
   useEffect(() => {
     getPublicSettings()
@@ -326,7 +326,7 @@ export function ContactPage() {
       .catch(() => {});
   }, []);
   const phone = s.companyPhone || '+1 (904) 567-6548';
-  const email = s.companyEmail || 'support@worldbridgexpress.com';
+  const email = s.companyEmail || 'support@globalparcelxpress.com';
   const address = s.companyAddress || '8490 Avenida de la Fuente, San Diego, CA 92154';
 
   const cards = [
@@ -472,7 +472,7 @@ export function PoliciesPage() {
               <strong>Questions about a charge or refund?</strong>
               <span>Our customer service team is happy to help.</span>
               <a href="tel:+19045676548">+1 (904) 567-6548</a>
-              <a href="mailto:support@worldbridgexpress.com">support@worldbridgexpress.com</a>
+              <a href="mailto:support@globalparcelxpress.com">support@globalparcelxpress.com</a>
             </div>
           </nav>
 
@@ -509,8 +509,6 @@ export const SITEMAP = [
   { href: '/contact', label: 'Contact Us' },
   { href: '/policies', label: 'Our Policies' },
   ...POLICIES.map((p) => ({ href: `/policies#${p.id}`, label: p.title })),
-  { href: '/signup', label: 'Create an Account' },
-  { href: '/login', label: 'Sign In' },
   ...POSTS.map((p) => ({ href: `/news/${p.slug}`, label: p.title })),
 ];
 

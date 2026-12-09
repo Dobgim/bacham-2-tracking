@@ -1,5 +1,5 @@
 /**
- * Converts the original static export of the TheJordans site
+ * Converts the original static export into the current site
  * (../demo6.atlascargotransit.com/index.html) into React components.
  *
  * Markup, class names, asset paths and stylesheet order are preserved
@@ -302,7 +302,7 @@ const bodyStart = html.indexOf('<body');
 const bodyHtml = html.slice(html.indexOf('>', bodyStart) + 1, html.lastIndexOf('</body>'));
 
 const bodyClass = html.slice(bodyStart, html.indexOf('>', bodyStart)).match(/class="([^"]*)"/)[1];
-const title = (html.match(/<title>([^<]*)<\/title>/) || [, 'TheJordans'])[1]
+const title = (html.match(/<title>([^<]*)<\/title>/) || [, 'Global Parcel Xpress'])[1]
   .replace(/&#8211;/g, '–')
   .replace(/&amp;/g, '&');
 

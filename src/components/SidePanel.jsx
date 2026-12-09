@@ -28,7 +28,7 @@ export default function SidePanel() {
                   <div className="elementor-widget-container">
                     <div className="pxl-logo " data-wow-delay="ms">
                       <a href="/">
-                        <img src="/uploads/2026/02/wbx-logo.webp" className="attachment-full" alt="WorldBridgeXpress" />
+                        <img src="/uploads/2026/02/wbx-logo.webp" className="attachment-full" alt="Global Parcel Xpress" />
                       </a>
                     </div>
                   </div>
@@ -119,7 +119,7 @@ export default function SidePanel() {
                         </div>
                         <div className="content-right">
                           <h5 className="pxl-item--title el-empty">Contact Us</h5>
-                          <p className="pxl-item--description">{" +1 (904) 567-6548 support@worldbridgexpress.com "}</p>
+                          <p className="pxl-item--description">{" +1 (904) 567-6548 support@globalparcelxpress.com "}</p>
                         </div>
                       </div>
                     </div>

@@ -2,14 +2,14 @@ import { useEffect } from 'react';
 import { submitQuote, subscribe } from '../lib/publicApi.js';
 
 /**
- * Connects the website's forms to the database (hand-written - not regenerated).
+ * Connects the website's forms to the Node API (hand-written - not regenerated).
  *
  * The form markup comes straight from the original export, so instead of
  * editing it this listens for submits at the window in the capture phase -
  * before Contact Form 7's own scripts see them - and handles:
  *
- *   data-native-form="quote"      -> submit_quote()
- *   data-native-form="subscribe"  -> subscribe()
+ *   data-native-form="quote"      -> the quote endpoint
+ *   data-native-form="subscribe"  -> the newsletter endpoint
  *   #tj-track-form, .alxw-track   -> the /track page
  */
 const QUOTE_FIELDS = {

@@ -16,7 +16,7 @@ export const POSTS = [
       'Online shoppers now expect next-day delivery as standard, live tracking on every order and easy returns. Meeting those expectations at scale means rethinking fulfillment from the warehouse shelf to the doorstep.',
       'Regional fulfillment hubs place stock closer to customers, cutting transit times and costs. Combined with automated picking and real-time inventory data, businesses can promise accurate delivery windows and keep them.',
       'Sustainability is becoming a deciding factor too. Consolidated loads, optimised routes and lower-emission vehicles reduce the footprint of every parcel — and customers increasingly choose brands that deliver responsibly.',
-      'At WorldBridgeXpress we combine these approaches so growing e-commerce brands get fast, trackable and responsible delivery without building their own logistics network.',
+      'At Global Parcel Xpress we combine these approaches so growing e-commerce brands get fast, trackable and responsible delivery without building their own logistics network.',
     ],
   },
   {
@@ -44,7 +44,7 @@ export const POSTS = [
       'The final leg of a delivery can account for more than half of its total cost. Failed attempts, inefficient routes and missed time windows quickly add up.',
       'Smart routing uses live traffic, delivery windows and vehicle capacity to build the shortest practical route for every driver — and re-plans when conditions change during the day.',
       'Clear communication closes the gap: customers who receive accurate arrival times and a live tracking link are far more likely to be home, which means fewer second attempts.',
-      'Every WorldBridgeXpress shipment comes with live map tracking and status updates by email, so receivers always know when to expect their package.',
+      'Every Global Parcel Xpress shipment comes with live map tracking and status updates by email, so receivers always know when to expect their package.',
     ],
   },
   {
@@ -58,7 +58,7 @@ export const POSTS = [
       'Every scan, hand-over and status change creates data. When that data is captured in real time, operations teams can spot delays early and act before customers notice.',
       'Warehouse systems direct pickers along the shortest path, label printers produce accurate shipping documents, and tracking platforms share each checkpoint with the customer instantly.',
       'The result is a better experience on both sides: fewer errors and lower costs for the business, and full visibility for the person waiting for the parcel.',
-      'Our tracking page shows each WorldBridgeXpress shipment live on the map, with its full history, current status and estimated arrival.',
+      'Our tracking page shows each Global Parcel Xpress shipment live on the map, with its full history, current status and estimated arrival.',
     ],
   },
   {
@@ -72,7 +72,7 @@ export const POSTS = [
       'Last-mile delivery produces a large share of a parcel’s emissions because vehicles stop and start constantly, often half-empty.',
       'Consolidating deliveries by area, using pick-up points and planning routes around fewer, fuller trips all reduce fuel use — and usually cost as well.',
       'Customers play a part too. Clear delivery options, such as choosing a safe place or a neighbour, avoid repeat trips for missed deliveries.',
-      'WorldBridgeXpress plans routes to keep vehicles full and journeys short, because the most sustainable delivery is the one that succeeds the first time.',
+      'Global Parcel Xpress plans routes to keep vehicles full and journeys short, because the most sustainable delivery is the one that succeeds the first time.',
     ],
   },
   {
@@ -86,7 +86,7 @@ export const POSTS = [
       'Fast delivery is no longer a bonus — it is the baseline. But surveys consistently show that customers care even more about receiving their order when promised.',
       'Transparency builds that trust: a tracking number straight away, updates at every stage and a realistic arrival estimate that does not keep moving.',
       'When something does go wrong, a quick, honest update and an easy way to reach support make the difference between a lost customer and a loyal one.',
-      'That is why every WorldBridgeXpress shipment gets a tracking number, live map tracking and automatic email updates for both the sender and the receiver.',
+      'That is why every Global Parcel Xpress shipment gets a tracking number, live map tracking and automatic email updates for both the sender and the receiver.',
     ],
   },
 ];

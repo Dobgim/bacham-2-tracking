@@ -6,7 +6,6 @@
   --wc-navy: #11194e;
   --wc-navy-2: #1c2a78;
   --wc-red: #fe000b;
-  --wc-xred: #d6121f;
   --wc-green: #22c55e;
   --wc-gold: #f5c542;
   position: fixed;
@@ -70,10 +69,6 @@
   box-shadow: 0 10px 26px rgba(17, 25, 78, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-#wbx-chat.is-xmas .wbxchat__core {
-  background: linear-gradient(145deg, #ec2b35 0%, var(--wc-xred) 55%, #a60c16 100%);
-  box-shadow: 0 10px 26px rgba(214, 18, 31, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
-}
 #wbx-chat .wbxchat__core svg {
   width: 30px;
   height: 30px;
@@ -87,19 +82,6 @@
   border-radius: 50%;
   border: 2px solid var(--wc-navy);
   animation: wbxchat-ring 2.4s ease-out infinite;
-}
-#wbx-chat.is-xmas .wbxchat__ring {
-  border-color: var(--wc-xred);
-}
-#wbx-chat .wbxchat__hat {
-  position: absolute;
-  top: -21px;
-  left: 6px;
-  width: 40px;
-  height: 36px;
-  transform: rotate(-18deg);
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
-  pointer-events: none;
 }
 #wbx-chat .wbxchat__online {
   position: absolute;
@@ -130,9 +112,6 @@
   line-height: 18px;
   text-align: center;
   animation: wbxchat-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-#wbx-chat.is-xmas .wbxchat__badge {
-  background: var(--wc-navy);
 }
 
 /* "Live chat" label beside the button (desktop, while the card is closed) */
@@ -194,19 +173,6 @@
 #wbx-chat .wbxchat__card > :last-child {
   border-radius: 0 0 18px 18px;
 }
-/* candy-cane trim along the top of the card */
-#wbx-chat.is-xmas .wbxchat__head {
-  padding-top: 22px;
-}
-#wbx-chat.is-xmas .wbxchat__head::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background: repeating-linear-gradient(-45deg, var(--wc-xred) 0 9px, #fff 9px 18px);
-}
 #wbx-chat .wbxchat__card.is-reply {
   animation: wbxchat-nudge 0.7s ease 0.35s 2;
 }
@@ -220,18 +186,6 @@
   background: linear-gradient(120deg, var(--wc-navy) 0%, var(--wc-navy-2) 100%);
   color: #fff;
   overflow: hidden;
-}
-#wbx-chat .wbxchat__snow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.9) 1.2px, transparent 1.6px),
-    radial-gradient(circle, rgba(255, 255, 255, 0.55) 1px, transparent 1.4px),
-    radial-gradient(circle, rgba(255, 255, 255, 0.35) 1.6px, transparent 2px);
-  background-size: 46px 46px, 31px 31px, 67px 67px;
-  background-position: 0 0, 12px 18px, 30px 6px;
-  animation: wbxchat-snow 9s linear infinite;
-  opacity: 0.85;
 }
 #wbx-chat .wbxchat__avatar {
   position: relative;
@@ -368,28 +322,12 @@
   color: #fff;
   transition: transform 0.2s ease;
 }
-#wbx-chat.is-xmas .wbxchat__send {
-  background: var(--wc-xred);
-}
 #wbx-chat .wbxchat__compose:hover .wbxchat__send {
   transform: translateX(2px) rotate(-8deg);
 }
 #wbx-chat .wbxchat__send svg {
   width: 18px;
   height: 18px;
-}
-#wbx-chat .wbxchat__foot {
-  padding: 9px 12px;
-  background: #0f5132;
-  background: linear-gradient(90deg, #14532d, #166534, #14532d);
-  color: #fff;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
-  text-align: center;
-}
-#wbx-chat.is-xmas .wbxchat__card::after {
-  background: #166534;
 }
 
 /* ---------- phones: sit just above the compact Track & Help badge ---------- */
@@ -405,12 +343,6 @@
   #wbx-chat .wbxchat__core svg {
     width: 27px;
     height: 27px;
-  }
-  #wbx-chat .wbxchat__hat {
-    top: -19px;
-    left: 5px;
-    width: 36px;
-    height: 32px;
   }
   #wbx-chat .wbxchat__card {
     width: min(320px, calc(100vw - 24px));
@@ -439,13 +371,8 @@
   25% { transform: translateX(-5px) rotate(-1deg); }
   75% { transform: translateX(5px) rotate(1deg); }
 }
-@keyframes wbxchat-snow {
-  from { background-position: 0 0, 12px 18px, 30px 6px; }
-  to { background-position: 0 46px, 12px 49px, 30px 73px; }
-}
 @media (prefers-reduced-motion: reduce) {
   #wbx-chat .wbxchat__ring,
-  #wbx-chat .wbxchat__snow,
   #wbx-chat .wbxchat__bubble,
   #wbx-chat .wbxchat__card.is-reply,
   #wbx-chat .wbxchat__badge {

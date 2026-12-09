@@ -37,7 +37,7 @@ export default function Footer() {
                   >
                     <div className="elementor-widget-container">
                       <div className="pxl-logo " data-wow-delay="ms">
-                        <img loading="lazy" decoding="async" src="/uploads/2026/02/wbx-logo-light.webp" className="attachment-full" alt="WorldBridgeXpress" />
+                        <img loading="lazy" decoding="async" src="/uploads/2026/02/wbx-logo-light.webp" className="attachment-full" alt="Global Parcel Xpress" />
                       </div>
                     </div>
                   </div>
@@ -140,7 +140,7 @@ export default function Footer() {
                     <div className="elementor-widget-container">
                       <div id="pxl-pxl_heading-4a316ff-9800" className="pxl-heading   px-sub-title-default-style ">
                         <div className="pxl-heading--inner">
-                          <h3 className="pxl-item--title style-default color highlight-default " data-wow-delay="ms">{" Start Shipping Smarter With WorldBridgeXpress. "}</h3>
+                          <h3 className="pxl-item--title style-default color highlight-default " data-wow-delay="ms">{" Start Shipping Smarter With Global Parcel Xpress. "}</h3>
                         </div>
                       </div>
                     </div>
@@ -343,7 +343,7 @@ export default function Footer() {
                       <div className="pxl-text-editor underline ">
                         <div className="pxl-item--inner  " data-wow-delay="ms">
                           <p>
-                            <a href="mailto:support@worldbridgexpress.com">support@worldbridgexpress.com</a>
+                            <a href="mailto:support@globalparcelxpress.com">support@globalparcelxpress.com</a>
                           </p>
                         </div>
                       </div>
@@ -432,7 +432,7 @@ export default function Footer() {
                     <div className="elementor-widget-container">
                       <div className="pxl-text-editor underline ">
                         <div className="pxl-item--inner  " data-wow-delay="ms">
-                          <p>© 2026 WorldBridgeXpress (worldbridgexpress.com). All Rights Reserved.</p>
+                          <p>© 2026 Global Parcel Xpress (globalparcelxpress.com). All Rights Reserved.</p>
                         </div>
                       </div>
                     </div>

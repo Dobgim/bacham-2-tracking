@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /account
 Disallow: /reset-password
 
-Sitemap: https://worldbridgexpress.com/sitemap.xml
+Sitemap: https://globalparcelxpress.com/sitemap.xml

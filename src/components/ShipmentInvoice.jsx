@@ -56,7 +56,7 @@ export default function ShipmentInvoice({ shipment: s, invoice, company = {} }) 
   const [error, setError] = useState('');
 
   const trackUrl = `${siteUrl(company)}/track?code=${encodeURIComponent(s.trackingNumber)}`;
-  const companyName = company.companyName || 'WorldBridgeXpress Logistics & Freight';
+  const companyName = company.companyName || 'Global Parcel Xpress Logistics & Freight';
   const inv = invoice || {};
   const currency = inv.currency || s.currency || 'USD';
   const t = computeInvoice(inv);
@@ -326,7 +326,7 @@ export default function ShipmentInvoice({ shipment: s, invoice, company = {} }) 
             <span>
               Thank you for shipping with <strong>{companyName}</strong>.
             </span>
-            <span>{company.companyEmail || 'support@worldbridgexpress.com'}</span>
+            <span>{company.companyEmail || 'support@globalparcelxpress.com'}</span>
           </footer>
         </article>
       </div>

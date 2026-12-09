@@ -1,6 +1,6 @@
 {
-  "name": "WorldBridgeXpress Admin",
-  "short_name": "WBX Admin",
+  "name": "Global Parcel Xpress Admin",
+  "short_name": "Global Parcel",
   "description": "Create shipments, post tracking updates and issue invoices.",
   "start_url": "/admin/",
   "scope": "/admin/",

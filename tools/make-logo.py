@@ -1,6 +1,6 @@
 """
-Draws the WorldBridgeXpress logo: a globe (world) with a red arc sweeping
-over it like a bridge and ending in an arrow (express), next to the name.
+Draws the Global Parcel Xpress logo: a globe with a red arc and arrow, next
+to the company name.
 
   python tools/make-logo.py
 
@@ -119,14 +119,14 @@ def wordmark(variant, scale=1):
     d = ImageDraw.Draw(canvas)
     x = m.width + round(14 * scale)
     max_w = w - x - round(6 * scale)
-    big = fit("WORLDBRIDGE", max_w, 96 * scale)
-    l1 = big.getbbox("WORLDBRIDGE")
+    big = fit("GLOBAL PARCEL", max_w, 96 * scale)
+    l1 = big.getbbox("GLOBAL PARCEL")
     small = fit("XPRESS", max_w, round(66 * scale))
     l2 = small.getbbox("XPRESS")
     gap = round(16 * scale)
     block = (l1[3] - l1[1]) + gap + (l2[3] - l2[1])
     top = (h - block) // 2
-    d.text((x - l1[0], top - l1[1]), "WORLDBRIDGE", font=big, fill=ink)
+    d.text((x - l1[0], top - l1[1]), "GLOBAL PARCEL", font=big, fill=ink)
     y2 = top + (l1[3] - l1[1]) + gap
     d.text((x - l2[0], y2 - l2[1]), "XPRESS", font=small, fill=RED)
     # speed lines after XPRESS

@@ -1,5 +1,5 @@
 """
-Puts the WorldBridgeXpress branding on the site photos that showed other
+Puts the Global Parcel Xpress branding on the site photos that showed other
 brands: the delivery truck (old logo) and the stack of boxes (printed
 "IMPASTO" artwork). The old printing is removed with OpenCV inpainting and
 the new logo is painted on. Originals are read from git history, so this can
@@ -7,8 +7,6 @@ be re-run after a logo change.
 
   python tools/rebrand-photos.py        (needs: pip install opencv-python-headless numpy)
 """
-import subprocess
-from io import BytesIO
 from pathlib import Path
 
 import cv2
@@ -23,10 +21,9 @@ NAVY = (24, 36, 120, 255)
 
 
 def original(name):
-    """The photo as first imported (before any rebranding)."""
-    rel = f"Jordan2/thejordans-react/public/uploads/2026/03/{name}"
-    data = subprocess.run(["git", "show", f"f953498:{rel}"], cwd=ROOT, capture_output=True, check=True).stdout
-    return Image.open(BytesIO(data)).convert("RGB")
+    """Use the current branded photo and replace its previous branding."""
+    outputs = {"h4-5.webp": "h4-5-wbx.webp", "h4-8-1.webp": "h4-8-1-wbx.webp"}
+    return Image.open(UP / outputs[name]).convert("RGB")
 
 
 def font(size, weight="Bold"):
@@ -79,8 +76,8 @@ def truck():
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     layer.alpha_composite(logo, (88, 218 - logo.height // 2))
     d = ImageDraw.Draw(layer)
-    f = font(9, "SemiBold")
-    text = "worldbridgexpress.com"
+    f = font(7, "SemiBold")
+    text = "globalparcelxpress.com"
     tw = f.getbbox(text)[2]
     d.text((417 - tw, 373), text, font=f, fill=NAVY)
     return paint(img, layer)
@@ -157,9 +154,7 @@ def mono_mark(size):
 def watermark(name, out_name):
     """Old faint/solid brand-mark decorations redrawn with the new mark: same
     canvas, same place, same colour and opacity."""
-    rel = f"Jordan2/thejordans-react/public/uploads/2026/03/{name}"
-    data = subprocess.run(["git", "show", f"f953498:{rel}"], cwd=ROOT, capture_output=True, check=True).stdout
-    old = Image.open(BytesIO(data)).convert("RGBA")
+    old = Image.open(UP / out_name).convert("RGBA")
     a = np.asarray(old)[..., 3]
     ys, xs = np.nonzero(a)
     x0, y0, x1, y1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1

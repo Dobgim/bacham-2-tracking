@@ -7,7 +7,7 @@ import './trackExtras.css';
  *  - ClearanceNotice: "Clearance Required" with the amount due and a Contact
  *    Support button, shown while the admin has set an amount due.
  *  - DeliveryInstructions: the receiver picks how the package should be
- *    delivered; saving it emails the company (database trigger -> email).
+ *    delivered; the instructions are saved for the operations team.
  */
 
 function money(value, currency = 'USD') {
@@ -22,7 +22,7 @@ export function ClearanceNotice({ shipment, settings }) {
   if (!(Number(shipment.amountDue) > 0) || ['Delivered', 'Cancelled'].includes(shipment.status)) return null;
   const currency = shipment.currency || 'USD';
   const amount = money(shipment.amountDue, currency);
-  const email = settings?.companyEmail || 'support@worldbridgexpress.com';
+  const email = settings?.companyEmail || 'support@globalparcelxpress.com';
   const subject = `Clearance payment for shipment ${shipment.trackingNumber}`;
   const body = `Hello,\n\nI would like to arrange the clearance payment of ${amount} for shipment ${shipment.trackingNumber}.\n\nThank you.`;
 
@@ -68,7 +68,7 @@ export function DeliveryInstructions({ shipment, onSaved }) {
     try {
       const saved = await saveDeliveryInstruction(shipment.trackingNumber, instruction, instruction === 'Other' ? note.trim() : '');
       onSaved?.(saved);
-      setMessage('Thank you — your delivery instructions have been saved and our team has been notified.');
+      setMessage('Thank you — your delivery instructions have been saved for our team.');
     } catch (err) {
       setError(err.message);
     } finally {

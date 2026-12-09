@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { Navigate, NavLink, Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { supabase } from '../lib/supabase.js';
+import { apiRequest } from '../lib/http.js';
 import { Icon } from './ui.jsx';
 import Login from './pages/Login.jsx';
 import Overview from './pages/Overview.jsx';
@@ -22,69 +22,35 @@ const NAV = [
   { to: '/settings', label: 'Settings', icon: 'settings' },
 ];
 
-/** The signed-in user if they are listed in public.admins, otherwise null. */
-async function loadAdmin(session) {
-  if (!session) return null;
-  const { data, error } = await supabase
-    .from('admins')
-    .select('email, created_at')
-    .eq('user_id', session.user.id)
-    .maybeSingle();
-  if (error || !data) return null;
-  return { id: session.user.id, email: data.email || session.user.email, createdAt: data.created_at };
-}
-
 export default function AdminApp() {
-  if (!supabase) {
-    return (
-      <main className="boot">
-        <p role="status">The admin dashboard is unavailable until a Supabase connection is configured.</p>
-      </main>
-    );
-  }
   return <ConnectedAdminApp />;
 }
 
 function ConnectedAdminApp() {
-  // undefined while the session check is in flight, null when signed out
   const [user, setUser] = useState(undefined);
 
   useEffect(() => {
     let active = true;
-    supabase.auth.getSession().then(async ({ data }) => {
-      const admin = await loadAdmin(data.session);
-      if (data.session && !admin) await supabase.auth.signOut();
-      if (active) setUser(admin);
-    });
-    // expired refresh token, sign-out in another tab, ...
-    const { data: sub } = supabase.auth.onAuthStateChange((event) => {
-      if (event === 'SIGNED_OUT') setUser(null);
-    });
+    apiRequest('admin/session')
+      .then(({ user: sessionUser }) => active && setUser(sessionUser))
+      .catch(() => active && setUser(null));
     return () => {
       active = false;
-      sub.subscription.unsubscribe();
     };
   }, []);
 
   const auth = {
     user,
     login: async (email, password) => {
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) {
-        throw new Error(
-          /invalid login credentials/i.test(error.message) ? 'Incorrect email or password.' : error.message
-        );
-      }
-      const admin = await loadAdmin(data.session);
-      if (!admin) {
-        await supabase.auth.signOut();
-        throw new Error("This account doesn't have admin access.");
-      }
-      setUser(admin);
+      const { user: signedIn } = await apiRequest('admin/login', { method: 'POST', body: { email, password } });
+      setUser(signedIn);
     },
     logout: async () => {
-      await supabase.auth.signOut();
-      setUser(null);
+      try {
+        await apiRequest('admin/logout', { method: 'POST', body: {} });
+      } finally {
+        setUser(null);
+      }
     },
   };
 
@@ -138,7 +104,7 @@ function Layout() {
     <div className={`shell${menuOpen ? ' shell--menu' : ''}`}>
       <aside className="sidebar">
         <div className="sidebar__brand">
-          <img src="/uploads/2026/02/wbx-logo-light.webp" alt="WorldBridgeXpress" />
+          <img src="/uploads/2026/02/wbx-logo-light.webp" alt="Global Parcel Xpress" />
           <span className="sidebar__tag">Admin</span>
         </div>
         <nav className="sidebar__nav">

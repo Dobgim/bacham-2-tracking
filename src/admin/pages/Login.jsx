@@ -32,7 +32,7 @@ export default function Login() {
         <img src="/uploads/2026/02/wbx-logo-light.webp" alt="" className="login__panel-logo" />
         <div>
           <p className="login__eyebrow">Operations console</p>
-          <h2>Every shipment, quote and customer in one place.</h2>
+          <h2>Every shipment, quote request and invoice in one place.</h2>
           <p className="login__lede">
             Create shipments, watch them move on the live map, post tracking updates your customers see instantly, and
             issue invoices.
@@ -43,7 +43,7 @@ export default function Login() {
 
       <section className="login__form-wrap">
         <form className="login__card" onSubmit={submit} noValidate>
-          <img src="/uploads/2026/02/wbx-logo.webp" alt="WorldBridgeXpress" className="login__logo" />
+          <img src="/uploads/2026/02/wbx-logo.webp" alt="Global Parcel Xpress" className="login__logo" />
           <h1>Sign in to the dashboard</h1>
           <p className="muted">Use your administrator account.</p>
 

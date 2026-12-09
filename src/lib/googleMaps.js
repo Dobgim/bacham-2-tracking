@@ -17,7 +17,7 @@ export function loadGoogleMaps(savedKey) {
   }
 
   loading = new Promise((resolve, reject) => {
-    const callback = '__theJordansMapsReady';
+    const callback = '__globalParcelMapsReady';
     window[callback] = () => {
       delete window[callback];
       resolve(window.google);

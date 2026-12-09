@@ -59,7 +59,7 @@ export default function Invoice() {
     // becomes the suggested file name when saving as PDF
     document.title = `Invoice ${data.shipment.invoiceNumber} - ${data.settings.company_name}`;
     return () => {
-      document.title = 'WorldBridgeXpress Admin';
+      document.title = 'Global Parcel Xpress Admin';
     };
   }, [data]);
 

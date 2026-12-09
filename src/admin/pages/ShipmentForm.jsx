@@ -928,7 +928,7 @@ function EmailNotifications({ shipment }) {
               />
             </label>
             <p className="form-note" style={{ margin: 0 }}>
-              Sent from support@worldbridgexpress.com with your logo, the shipment details and a “Track your shipment” button under your message.
+              Sent from support@globalparcelxpress.com with your logo, the shipment details and a “Track your shipment” button under your message.
             </p>
             <div className="tracking-code__actions" style={{ marginTop: 4 }}>
               <button type="submit" className="btn btn--primary btn--sm" disabled={!!busy || !draft.subject.trim() || !draft.message.trim()}>
@@ -983,7 +983,7 @@ function friendlyMailError(error) {
   if (/close_notify|connection|ECONN|timed out|timeout|socket/i.test(e)) return 'The mail server dropped the connection. Use “Resend failed” to try again.';
   if (/550|5\.1\.1|does not exist|unknown user|no such user/i.test(e)) return 'This email address does not exist — check it for typos.';
   if (/552|quota|out of storage|full/i.test(e)) return 'The recipient’s mailbox is full.';
-  if (/auth|535|invalid login/i.test(e)) return 'The email password in Supabase is wrong (SMTP_PASS).';
+  if (/auth|535|invalid login/i.test(e)) return 'The email provider rejected the configured credentials. Check RESEND_API_KEY and EMAIL_FROM.';
   return e.length > 160 ? e.slice(0, 160) + '…' : e;
 }
 

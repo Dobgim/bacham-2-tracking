@@ -1,16 +1,16 @@
-# WorldBridgeXpress — Logistics & Freight
+# Global Parcel Xpress — Logistics & Freight
 
-A React rebuild of the WorldBridgeXpress website, with a live shipment-tracking map,
-an admin dashboard and printable invoices. Supabase provides the database and
-authentication. Configure the project URL and publishable key in the local
-`.env.local` file and in the deployment environment.
+A React rebuild of the Global Parcel Xpress website, with a live shipment-tracking map,
+a Node.js admin API, a hosted PostgreSQL database and printable invoices. The
+API runs as Vercel Node.js Functions and uses Neon Postgres; no Supabase client
+or local database is used.
 
 | URL | What |
 |---|---|
 | `/` | The website (same design, images and animations as the original) |
 | `/track` | Tracking page — search a tracking number, live map, status and history |
-| `/track?code=TJ-240001` | Tracking page for one shipment (invoice QR codes link here; old `/?track=` links redirect) |
-| `/admin` | Admin dashboard (Supabase Auth login) |
+| `/track?code=GPX1234567890` | Tracking page for one shipment (invoice QR codes link here; old `/?track=` links redirect) |
+| `/admin` | Admin dashboard (secure server-side sign-in) |
 
 ## Run locally
 
@@ -21,17 +21,32 @@ npm run build      # production build in dist/
 npm run preview
 ```
 
-The local Supabase settings are in the ignored `.env.local` file. For a new
-checkout, copy `.env.example` to `.env.local` and fill in the project URL and
-publishable key. Apply the SQL migrations in `supabase/migrations/` to the
-project before using tracking or admin data.
+Copy `.env.example` to the ignored `.env.local` file and fill in the hosted
+Neon `DATABASE_URL`, a random `SESSION_SECRET`, and the first admin's email
+and password. The API connects to the hosted database from both development
+and production; it does not create a local database. The schema is installed
+automatically on the first API request.
 
 ## Deploy on Vercel
 
-Import this repository in Vercel and deploy — `vercel.json` already sets the
-framework (Vite), the build command, the `dist` output and the `/admin`
-rewrites. Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the
-deployment environment and apply the SQL migrations in `supabase/migrations/`.
+Import this repository in Vercel and deploy — `vercel.json` sets the framework
+(Vite), build command, `dist` output and `/admin` rewrites. Connect a Neon
+Postgres database and set these server-side environment variables in Vercel:
+
+- `DATABASE_URL` — Neon pooled PostgreSQL connection string.
+- `SESSION_SECRET` — a random secret of at least 32 characters.
+- `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD` — create the first
+  admin on the first request (password must be at least 12 characters).
+- `RESEND_API_KEY` and `EMAIL_FROM` — optional; required for email notifications.
+- `PUBLIC_SITE_URL` — optional base URL used in shipment emails.
+- `VITE_GOOGLE_MAPS_API_KEY` — optional fallback; the key can also be saved in
+  Admin → Settings. Restrict it to your Vercel domain in Google Cloud.
+
+The database schema is created automatically. The `api/` Node.js Function and
+the Vite website share the same domain and admin session cookie.
+This setup starts with an empty database; it does not import Supabase records.
+Remove `BOOTSTRAP_ADMIN_PASSWORD` from Vercel after the first request creates
+the initial administrator.
 
 After the first deploy, restrict your Google Maps key (Google Cloud → APIs &
 Services → Credentials) to your Vercel domain and `localhost`.
@@ -49,9 +64,11 @@ Services → Credentials) to your Vercel domain and `localhost`.
 - **Settings** — change password, Google Maps API key, company and invoice
   details, administrators.
 
-Adding another admin: create the user in Supabase (Authentication → Users →
-Add user, tick *Auto confirm*), then grant access in **Settings →
-Administrators** with the same email.
+Customer login/account pages have been removed. Shipment tracking remains public.
+
+Create additional admin accounts in **Settings → Administrators**. Use a
+unique temporary password of at least 12 characters and share it securely.
+The new admin can change it after signing in.
 
 ## How the moving package works
 
@@ -75,16 +92,16 @@ distance covered = progress_km + (status is In Transit / Out for Delivery
 
 ## Database
 
-`supabase/migrations/` holds the full schema. Every table has row-level
-security: only users listed in `public.admins` can read or change data. The
-public website reaches the database only through four functions:
+The Node.js API is the only database client. Admin routes require a signed,
+HTTP-only session cookie; public routes return only tracking fields safe for
+customers and accept quote/newsletter submissions:
 
-| Function | Purpose |
+| Endpoint | Purpose |
 |---|---|
-| `track_shipment(code)` | Tracking data (no names, phones or emails) |
-| `get_public_settings()` | Map key + public contact details |
-| `submit_quote(json)` | Quote form |
-| `subscribe(email)` | Newsletter form |
+| `GET /api/public/track?code=...` | Tracking data (no sender/receiver contact details) |
+| `GET /api/public/settings` | Map key + public contact details |
+| `POST /api/public/quote` | Quote form |
+| `POST /api/public/subscribe` | Newsletter form |
 
 ## Responsive layout and theme start-up
 
@@ -113,10 +130,11 @@ index.html / admin.html      the two entry points (website, dashboard)
 public/                      the theme's CSS, JS, fonts and images, unchanged
 src/components/              website: header, footer, 19 home-page sections,
                              SiteForms (form wiring), TrackingModal, ShipmentMap
-src/lib/                     Supabase config, public API, Google Maps loader,
+src/lib/                     API client, Google Maps loader,
                              movement maths (tracking.js)
 src/admin/                   dashboard: data layer, pages, invoice
-supabase/migrations/         database schema, security rules and functions
+api/                         Vercel Node.js API route
+server/                      API handler, authentication and Postgres schema
 tools/convert.mjs            regenerates the website components from the
                              original static export (needs ../demo6.* locally)
 tools/verify.mjs             checks the rendered site still matches the original

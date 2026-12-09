@@ -202,7 +202,7 @@ export function ValueProps() {
     <section className="wbxh wbxh-values" aria-labelledby="wbxh-values-title">
       <div className="wbxh-wrap wbxh-values__inner">
         <div className="wbxh-values__text">
-          <span className="wbxh-kicker wbxh-kicker--light">Why WorldBridgeXpress</span>
+          <span className="wbxh-kicker wbxh-kicker--light">Why Global Parcel Xpress</span>
           <h2 id="wbxh-values-title">Unique Value Propositions</h2>
           <ul className="wbxh-values__list">
             {VALUES.map((v) => (
@@ -222,7 +222,7 @@ export function ValueProps() {
           </a>
         </div>
         <div className="wbxh-values__media">
-          <img src="/uploads/2026/02/h1-10.webp" alt="WorldBridgeXpress distribution centre with trucks at the loading bays" loading="lazy" />
+          <img src="/uploads/2026/02/h1-10.webp" alt="Global Parcel Xpress distribution centre with trucks at the loading bays" loading="lazy" />
           <div className="wbxh-values__badge">
             <strong>24/7</strong>
             <span>Live tracking &amp; support</span>

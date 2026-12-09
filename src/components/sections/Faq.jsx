@@ -60,7 +60,7 @@ export default function Faq() {
                   </svg>
                 </span>
                 {" "}
-                <span className="pxl--btn-text" data-text="Ask WorldBridgeXpress">{" Ask WorldBridgeXpress "}</span>
+                <span className="pxl--btn-text" data-text="Ask Global Parcel Xpress">{" Ask Global Parcel Xpress "}</span>
               </a>
             </div>
           </div>

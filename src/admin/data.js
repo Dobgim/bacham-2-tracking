@@ -1,32 +1,7 @@
-/* All dashboard reads and writes go through here (Supabase, protected by RLS). */
-import { supabase } from '../lib/supabase.js';
-
-function database() {
-  if (!supabase) throw new Error('The database connection is not configured yet.');
-  return supabase;
-}
-
-function friendlyError(error) {
-  const msg = error?.message || 'Something went wrong.';
-  if (error?.code === '23505' && msg.includes('tracking_number')) return new Error('Another shipment already uses this tracking number.');
-  if (error?.code === '23514' && msg.includes('tracking_number')) {
-    return new Error('The tracking number may only use letters, numbers and dashes (4–40 characters).');
-  }
-  if (error?.code === '23514') return new Error('Some details are missing or invalid. Please check the required fields.');
-  if (error?.code === 'PGRST116') return new Error('Not found, or you no longer have access.');
-  if (/JWT|not authenticated|invalid claim/i.test(msg)) return new Error('Your session has expired. Please sign in again.');
-  if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) return new Error('Cannot reach the database. Check your internet connection.');
-  return new Error(msg);
-}
-
-const must = ({ data, error }) => {
-  if (error) throw friendlyError(error);
-  return data;
-};
+import { apiRequest } from '../lib/http.js';
 
 const numOrNull = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
 
-/* ---------------- shipments ---------------- */
 export const fromRow = (r) => ({
   id: r.id,
   trackingNumber: r.tracking_number,
@@ -65,112 +40,63 @@ export const fromRow = (r) => ({
     .sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt)),
 });
 
-// progress_km / progress_at are deliberately absent: the database maintains them
 const toRow = (s) => ({
-  tracking_number: s.trackingNumber || '',
+  trackingNumber: s.trackingNumber || '',
   status: s.status,
   origin: s.origin.trim(),
   destination: s.destination.trim(),
-  origin_lat: numOrNull(s.originLat),
-  origin_lng: numOrNull(s.originLng),
-  dest_lat: numOrNull(s.destLat),
-  dest_lng: numOrNull(s.destLng),
-  route_polyline: s.routePolyline || null,
-  route_distance_km: numOrNull(s.routeDistanceKm),
-  freight_type: s.freightType,
+  originLat: numOrNull(s.originLat),
+  originLng: numOrNull(s.originLng),
+  destLat: numOrNull(s.destLat),
+  destLng: numOrNull(s.destLng),
+  routePolyline: s.routePolyline || null,
+  routeDistanceKm: numOrNull(s.routeDistanceKm),
+  freightType: s.freightType,
   service: s.service || '',
   weight: s.weight || '',
   dimensions: s.dimensions || '',
-  estimated_delivery: s.estimatedDelivery || null,
-  departure_at: s.departureAt || null,
-  speed_kmh: numOrNull(s.speedKmh) || 60,
+  estimatedDelivery: s.estimatedDelivery || null,
+  departureAt: s.departureAt || null,
+  speedKmh: numOrNull(s.speedKmh) || 60,
   sender: s.sender || {},
   receiver: s.receiver || {},
   notes: s.notes || '',
   invoice: s.invoice || {},
-  amount_due: numOrNull(s.amountDue),
-  clearance_note: (s.clearanceNote || '').trim(),
-  clearance_visible: !!s.clearanceVisible,
+  amountDue: numOrNull(s.amountDue),
+  clearanceNote: (s.clearanceNote || '').trim(),
+  clearanceVisible: !!s.clearanceVisible,
 });
 
 export async function listShipments() {
-  return must(await database().from('shipments').select('*').order('updated_at', { ascending: false })).map(fromRow);
+  return (await apiRequest('admin/shipments')).map(fromRow);
 }
 
 export async function getShipment(id) {
-  return fromRow(must(await database().from('shipments').select('*, shipment_events(*)').eq('id', id).single()));
+  return fromRow(await apiRequest(`admin/shipments/${encodeURIComponent(id)}`));
 }
 
-export async function createShipment(s) {
-  const row = must(await database().from('shipments').insert(toRow(s)).select('id').single());
-  return getShipment(row.id);
+export async function createShipment(shipment) {
+  return fromRow(await apiRequest('admin/shipments', { method: 'POST', body: toRow(shipment) }));
 }
 
-export async function updateShipment(id, s) {
-  must(await database().from('shipments').update(toRow(s)).eq('id', id).select('id').single());
-  return getShipment(id);
+export async function updateShipment(id, shipment) {
+  return fromRow(await apiRequest(`admin/shipments/${encodeURIComponent(id)}`, { method: 'PUT', body: toRow(shipment) }));
 }
 
 export async function deleteShipment(id) {
-  must(await database().from('shipments').delete().eq('id', id));
+  await apiRequest(`admin/shipments/${encodeURIComponent(id)}`, { method: 'DELETE' });
 }
 
 export async function addEvent(shipmentId, event) {
-  must(
-    await database().from('shipment_events').insert({
-      shipment_id: shipmentId,
-      status: event.status,
-      location: event.location || '',
-      note: event.note || '',
-      date: event.date,
-    })
-  );
-  return getShipment(shipmentId);
+  return fromRow(await apiRequest(`admin/shipments/${encodeURIComponent(shipmentId)}/events`, { method: 'POST', body: event }));
 }
 
 export async function deleteEvent(shipmentId, eventId) {
-  must(await database().from('shipment_events').delete().eq('id', eventId));
-  return getShipment(shipmentId);
+  return fromRow(await apiRequest(`admin/shipments/${encodeURIComponent(shipmentId)}/events/${encodeURIComponent(eventId)}`, { method: 'DELETE' }));
 }
 
-/* ---------------- overview ---------------- */
-const STATUSES = ['Label Created', 'Facility Received', 'Delayed', 'In Transit', 'Out for Delivery', 'Delivered', 'On Hold', 'Cancelled'];
+export const getStats = () => apiRequest('admin/stats');
 
-export async function getStats() {
-  const [shipments, quotes, subscribers] = await Promise.all([
-    database().from('shipments').select('id, tracking_number, status, origin, destination, updated_at').order('updated_at', { ascending: false }),
-    database().from('quotes').select('id, name, email, origin, destination, status, created_at').order('created_at', { ascending: false }),
-    database().from('subscribers').select('id', { count: 'exact', head: true }),
-  ]);
-  const ships = must(shipments);
-  const qs = must(quotes);
-  if (subscribers.error) throw friendlyError(subscribers.error);
-
-  const byStatus = Object.fromEntries(STATUSES.map((s) => [s, 0]));
-  ships.forEach((s) => (byStatus[s.status] = (byStatus[s.status] || 0) + 1));
-  return {
-    totals: {
-      shipments: ships.length,
-      active: byStatus['Facility Received'] + byStatus['Delayed'] + byStatus['In Transit'] + byStatus['Out for Delivery'],
-      delivered: byStatus.Delivered,
-      quotes: qs.length,
-      newQuotes: qs.filter((q) => q.status === 'new').length,
-      subscribers: subscribers.count || 0,
-    },
-    byStatus,
-    recentShipments: ships.slice(0, 6).map((r) => ({
-      id: r.id,
-      trackingNumber: r.tracking_number,
-      status: r.status,
-      origin: r.origin,
-      destination: r.destination,
-      updatedAt: r.updated_at,
-    })),
-    recentQuotes: qs.slice(0, 5).map(quoteFromRow),
-  };
-}
-
-/* ---------------- quotes / subscribers ---------------- */
 const quoteFromRow = (r) => ({
   id: r.id,
   name: r.name,
@@ -187,95 +113,65 @@ const quoteFromRow = (r) => ({
 });
 
 export async function listQuotes() {
-  return must(await database().from('quotes').select('*').order('created_at', { ascending: false })).map(quoteFromRow);
+  return (await apiRequest('admin/quotes')).map(quoteFromRow);
 }
 
 export async function setQuoteStatus(id, status) {
-  must(await database().from('quotes').update({ status, updated_at: new Date().toISOString() }).eq('id', id));
+  await apiRequest(`admin/quotes/${encodeURIComponent(id)}`, { method: 'PATCH', body: { status } });
 }
 
 export async function deleteQuote(id) {
-  must(await database().from('quotes').delete().eq('id', id));
+  await apiRequest(`admin/quotes/${encodeURIComponent(id)}`, { method: 'DELETE' });
 }
 
 export async function listSubscribers() {
-  return must(await database().from('subscribers').select('*').order('created_at', { ascending: false })).map((r) => ({
-    id: r.id,
-    email: r.email,
-    createdAt: r.created_at,
-  }));
+  return (await apiRequest('admin/subscribers')).map((r) => ({ id: r.id, email: r.email, createdAt: r.created_at }));
 }
 
 export async function deleteSubscriber(id) {
-  must(await database().from('subscribers').delete().eq('id', id));
+  await apiRequest(`admin/subscribers/${encodeURIComponent(id)}`, { method: 'DELETE' });
 }
 
-/* ---------------- settings / admins ---------------- */
 let settingsCache = null;
 
-/** The settings row (snake_case, as stored). Cached for the session. */
 export async function getSettings({ fresh = false } = {}) {
-  if (!settingsCache || fresh) {
-    settingsCache = must(await database().from('settings').select('*').eq('id', 1).single());
-  }
+  if (!settingsCache || fresh) settingsCache = await apiRequest('admin/settings');
   return settingsCache;
 }
 
 export async function saveSettings(fields) {
-  settingsCache = must(
-    await database()
-      .from('settings')
-      .update({ ...fields, updated_at: new Date().toISOString() })
-      .eq('id', 1)
-      .select('*')
-      .single()
-  );
+  settingsCache = await apiRequest('admin/settings', { method: 'PUT', body: fields });
   return settingsCache;
 }
 
-export async function listAdmins() {
-  return must(await database().from('admins').select('*').order('created_at', { ascending: true }));
-}
+export const listAdmins = () => apiRequest('admin/admins');
 
-export async function grantAdmin(email) {
-  return must(await database().rpc('grant_admin', { p_email: email }));
+export async function grantAdmin(email, password) {
+  return apiRequest('admin/admins', { method: 'POST', body: { email, password } });
 }
 
 export async function removeAdmin(userId) {
-  must(await database().from('admins').delete().eq('user_id', userId));
+  await apiRequest(`admin/admins/${encodeURIComponent(userId)}`, { method: 'DELETE' });
 }
 
-/** Confirms the current password, then sets a new one. */
-export async function changePassword(email, currentPassword, newPassword) {
-  const check = await database().auth.signInWithPassword({ email, password: currentPassword });
-  if (check.error) throw new Error('Your current password is incorrect.');
-  const { error } = await database().auth.updateUser({ password: newPassword });
-  if (error) throw friendlyError(error);
+export async function changePassword(_email, currentPassword, newPassword) {
+  await apiRequest('admin/change-password', { method: 'POST', body: { currentPassword, newPassword } });
 }
 
-/* ---------------- email notifications ---------------- */
 export async function listEmailLog(shipmentId) {
-  return must(
-    await database().from('email_log').select('*').eq('shipment_id', shipmentId).order('created_at', { ascending: false }).limit(25)
-  ).map((r) => ({ id: r.id, recipient: r.recipient, subject: r.subject, kind: r.kind, ok: r.ok, error: r.error, createdAt: r.created_at }));
+  return (await apiRequest(`admin/shipments/${encodeURIComponent(shipmentId)}/emails`)).map((r) => ({
+    id: r.id,
+    recipient: r.recipient,
+    subject: r.subject,
+    kind: r.kind,
+    ok: r.ok,
+    error: r.error,
+    createdAt: r.created_at,
+  }));
 }
 
-/**
- * Asks the notify-shipment function to email the sender and receiver now:
- *   'reminder' - a reminder with the current status (and any amount due)
- *   'resend'   - only to people whose last email failed
- *   'custom'   - the admin's own email: extra = { subject, message, to: ['receiver', 'sender'] }
- */
-export async function notifyShipment(shipmentId, type, extra = {}) {
-  const { data, error } = await database().functions.invoke('notify-shipment', { body: { type, shipment_id: shipmentId, ...extra } });
-  if (error) {
-    let msg = error.message;
-    try {
-      msg = (await error.context.json()).error || msg;
-    } catch {
-      /* not a JSON error body */
-    }
-    throw friendlyError({ message: msg });
-  }
-  return data;
-}
+export const notifyShipment = (shipmentId, type, extra = {}) =>
+  apiRequest(`admin/shipments/${encodeURIComponent(shipmentId)}/notify`, {
+    method: 'POST',
+    body: { type, ...extra },
+  });

@@ -69,7 +69,7 @@ export default function ContactWidget() {
       <div id="alx-contact-container" className={cx(mounted && 'show')}>
         <div id="alx-dropdown" role="menu" className={cx(open && 'open', centered && 'alxw-center')}>
           <div className="alxw-head">
-            <strong>WorldBridgeXpress Support</strong>
+            <strong>Global Parcel Xpress Support</strong>
             <span>
               <span className="alxw-dot"></span>Online &mdash; we usually reply instantly
             </span>
@@ -112,7 +112,7 @@ export default function ContactWidget() {
 
           <a
             className="alxw-opt"
-            href="https://wa.me/16722253278?text=Hello%20WorldBridgeXpress!"
+            href="https://wa.me/16722253278?text=Hello%20Global Parcel Xpress!"
             target="_blank"
             rel="noopener"
             role="menuitem"
@@ -127,7 +127,7 @@ export default function ContactWidget() {
             </div>
           </a>
 
-          <a className="alxw-opt" href="mailto:support@worldbridgexpress.com" role="menuitem" onClick={() => toggle(false)}>
+          <a className="alxw-opt" href="mailto:support@globalparcelxpress.com" role="menuitem" onClick={() => toggle(false)}>
             <svg viewBox="0 0 24 24" fill="#11194E">
               <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5z" />
             </svg>
@@ -137,7 +137,7 @@ export default function ContactWidget() {
             </div>
           </a>
 
-          <div className="alxw-foot">WorldBridgeXpress &middot; Logistics Support</div>
+          <div className="alxw-foot">Global Parcel Xpress &middot; Logistics Support</div>
         </div>
 
         {/* DTD CHAT BUTTON */}
@@ -146,7 +146,7 @@ export default function ContactWidget() {
           onClick={() => toggle()}
           aria-haspopup="true"
           aria-expanded={open}
-          aria-label="Contact WorldBridgeXpress"
+          aria-label="Contact Global Parcel Xpress"
           style={{ position: 'fixed', bottom: '24px', right: '18px', zIndex: 99998, cursor: 'pointer' }}
         >
           <div className="alxw-btn-core">

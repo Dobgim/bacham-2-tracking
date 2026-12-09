@@ -12,9 +12,6 @@ import LiveChat from './components/LiveChat.jsx';
 import CookieConsent from './components/CookieConsent.jsx';
 import SiteForms from './components/SiteForms.jsx';
 import { AboutPage, ContactPage, NewsDetailPage, NewsPage, NotFoundPage, PoliciesPage, ServicesPage, SitemapPage } from './components/Pages.jsx';
-import { AccountPage, ForgotPasswordPage, ResetPasswordPage, SignInPage, SignUpPage } from './components/AuthPages.jsx';
-import { customerAuth } from './lib/customerAuth.js';
-import { HolidayBanner, HolidayEffects } from './components/Holiday.jsx';
 import useLegacyScripts from './useLegacyScripts.js';
 
 // the tracking page (and its map code) only loads on /track
@@ -37,11 +34,9 @@ function route() {
   if (path === '/contact') return { key: '/contact', page: <ContactPage /> };
   if (path === '/policies') return { key: '/policies', page: <PoliciesPage /> };
   if (path === '/sitemap') return { key: '', page: <SitemapPage /> };
-  if (path === '/login') return { key: '', page: <SignInPage /> };
-  if (path === '/signup') return { key: '', page: <SignUpPage /> };
-  if (path === '/forgot-password') return { key: '', page: <ForgotPasswordPage /> };
-  if (path === '/reset-password') return { key: '', page: <ResetPasswordPage /> };
-  if (path === '/account') return { key: '', page: <AccountPage /> };
+  if (['/login', '/signup', '/forgot-password', '/reset-password', '/account'].includes(path)) {
+    return { key: '/contact', page: <ContactPage /> };
+  }
   if (path === '/track')
     return {
       key: '/track',
@@ -69,29 +64,6 @@ export default function App() {
     });
   }, []);
 
-  // The header's person icon opens the customer account pages (instead of the
-  // theme's old hover form): Sign in when signed out, My account when signed in.
-  useEffect(() => {
-    let signedIn = false;
-    const mark = () => document.querySelectorAll('.h-btn-user').forEach((el) => el.classList.toggle('is-signed-in', signedIn));
-    const sub = customerAuth?.auth.onAuthStateChange((_e, session) => {
-      signedIn = !!session;
-      mark();
-    });
-    const onClick = (e) => {
-      const btn = e.target.closest?.('.h-btn-user');
-      if (!btn) return;
-      e.preventDefault();
-      e.stopPropagation();
-      window.location.assign(signedIn ? '/account' : '/login');
-    };
-    document.addEventListener('click', onClick, true);
-    return () => {
-      document.removeEventListener('click', onClick, true);
-      sub?.data.subscription.unsubscribe();
-    };
-  }, []);
-
   // links like /services#air-freight: scroll once the page (and its images) have laid out
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1));
@@ -104,7 +76,6 @@ export default function App() {
   return (
     <>
       <div id="pxl-wapper" className="pxl-wapper">
-        <HolidayBanner />
         <Header />
         {current.page}
         <Footer />
@@ -118,7 +89,6 @@ export default function App() {
       <ContactWidget />
       <CookieConsent />
       <SiteForms />
-      <HolidayEffects />
     </>
   );
 }

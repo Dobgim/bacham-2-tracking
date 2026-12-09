@@ -191,7 +191,7 @@ export default function Header() {
                         <div className="elementor-widget-container">
                           <div className="pxl-logo " data-wow-delay="ms">
                             <a href="/">
-                              <img src="/uploads/2026/02/wbx-logo.webp" className="attachment-full" alt="WorldBridgeXpress" />
+                              <img src="/uploads/2026/02/wbx-logo.webp" className="attachment-full" alt="Global Parcel Xpress" />
                             </a>
                           </div>
                         </div>
@@ -755,7 +755,7 @@ export default function Header() {
                         <div className="elementor-widget-container">
                           <div className="pxl-logo " data-wow-delay="ms">
                             <a href="/">
-                              <img src="/uploads/2026/02/wbx-logo.webp" className="attachment-full" alt="WorldBridgeXpress" />
+                              <img src="/uploads/2026/02/wbx-logo.webp" className="attachment-full" alt="Global Parcel Xpress" />
                             </a>
                           </div>
                         </div>
@@ -1370,8 +1370,8 @@ export default function Header() {
                         </a>
                       </li>
                       <li className="menu-item menu-item-type-custom menu-item-object-custom menu-item-account">
-                        <a href="/account">
-                          <span>My Account / Sign In</span>
+                        <a href="/track">
+                          <span>Track a Shipment</span>
                         </a>
                       </li>
                     </ul>

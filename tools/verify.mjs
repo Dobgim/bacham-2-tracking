@@ -10,7 +10,7 @@ import { build } from 'esbuild';
 import { parse } from 'node-html-parser';
 
 // kept inside the project so the bundle resolves this project's React copy
-const outfile = path.resolve('node_modules/.cache/thejordans-ssr.mjs');
+const outfile = path.resolve('node_modules/.cache/global-parcel-ssr.mjs');
 fs.mkdirSync(path.dirname(outfile), { recursive: true });
 
 await build({

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import './liveChat.css';
 import { openTawkChat, subscribeTawk } from '../lib/tawk.js';
-import { isHolidaySeason } from './Holiday.jsx';
 
 /*
  * Always-visible Live Chat launcher (hand-written).
@@ -10,9 +9,7 @@ import { isHolidaySeason } from './Holiday.jsx';
  * card that pops up a few seconds after the page opens, so visitors see that
  * they can message us. Everything opens the Tawk.to chat window. When the team
  * replies while the window is closed, the card comes back with the reply and
- * the button shows an unread badge. During the holiday season (see
- * isHolidaySeason) the button wears a Santa hat and the card gets snow and a
- * candy-cane trim.
+ * the button shows an unread badge.
  */
 const DISMISS_KEY = 'wbx-chat-cta-closed';
 const CTA_DELAY = 3500;
@@ -36,19 +33,7 @@ function ChatIcon() {
   );
 }
 
-function SantaHat() {
-  return (
-    <svg className="wbxchat__hat" viewBox="0 0 100 90" aria-hidden="true">
-      <path d="M14 66 C 22 34 44 10 70 8 C 84 7 92 18 90 30 C 86 26 80 24 74 28 C 62 36 60 52 62 66 Z" fill="#d6121f" />
-      <path d="M30 44 C 42 30 56 20 70 18" stroke="#ff5a63" strokeWidth="5" fill="none" strokeLinecap="round" opacity=".55" />
-      <rect x="6" y="60" width="66" height="17" rx="8.5" fill="#fff" stroke="#e3e6ee" strokeWidth="1.5" />
-      <circle cx="89" cy="33" r="9" fill="#fff" stroke="#e3e6ee" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
 export default function LiveChat() {
-  const xmas = isHolidaySeason();
   const [ready, setReady] = useState(false); // fades the launcher in after mount
   const [cta, setCta] = useState(false); // call-to-action card visible
   const [chatOpen, setChatOpen] = useState(false); // Tawk window maximised
@@ -108,17 +93,16 @@ export default function LiveChat() {
   return (
     <div
       id="wbx-chat"
-      className={cx('wbxchat', ready && 'is-ready', xmas && 'is-xmas', chatOpen && 'is-chat-open')}
+      className={cx('wbxchat', ready && 'is-ready', chatOpen && 'is-chat-open')}
     >
       {/* ---------- call-to-action card ---------- */}
       <div
         className={cx('wbxchat__card', cta && 'is-shown', reply && 'is-reply')}
         role="dialog"
-        aria-label="Live chat with WorldBridgeXpress"
+        aria-label="Live chat with Global Parcel Xpress"
         aria-hidden={!cta}
       >
         <div className="wbxchat__head">
-          {xmas && <span className="wbxchat__snow" aria-hidden="true" />}
           <span className="wbxchat__avatar" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <path
@@ -129,7 +113,7 @@ export default function LiveChat() {
             <i className={cx('wbxchat__presence', !online && 'is-away')} />
           </span>
           <span className="wbxchat__who">
-            <strong>WorldBridgeXpress Support</strong>
+            <strong>Global Parcel Xpress Support</strong>
             <span>{online ? 'Online now · replies in minutes' : 'Leave a message · we reply here soon'}</span>
           </span>
           <button
@@ -153,7 +137,7 @@ export default function LiveChat() {
             </>
           ) : (
             <p className="wbxchat__bubble">
-              {xmas ? 'Hi there, and happy holidays! 🎄 ' : 'Hi there! 👋 '}
+              Hi there! 👋{' '}
               Need help tracking a parcel or booking a shipment? Send us a message and a real person will answer
               right here.
             </p>
@@ -169,11 +153,6 @@ export default function LiveChat() {
           </button>
         </div>
 
-        {xmas && (
-          <div className="wbxchat__foot" aria-hidden="true">
-            ❄ Happy holidays from our support team ❄
-          </div>
-        )}
       </div>
 
       {/* ---------- round launcher ---------- */}
@@ -187,7 +166,6 @@ export default function LiveChat() {
         <span className="wbxchat__core">
           <ChatIcon />
         </span>
-        {xmas && <SantaHat />}
         {unread > 0 ? (
           <span className="wbxchat__badge" aria-hidden="true">
             {unread > 9 ? '9+' : unread}

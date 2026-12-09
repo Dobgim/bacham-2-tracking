@@ -11,6 +11,11 @@ body {
   overflow-x: clip;
 }
 
+/* Customer accounts are no longer part of the site; shipment tracking is public. */
+.elementor-widget-pxl_icon_user {
+  display: none !important;
+}
+
 /* Media never wider than its column */
 #pxl-main img,
 #pxl-main video,

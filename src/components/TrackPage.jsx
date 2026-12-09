@@ -61,7 +61,7 @@ export default function TrackPage() {
   const searched = useRef(false);
 
   useEffect(() => {
-    document.title = 'Track Your Shipment – WorldBridgeXpress Logistics & Freight';
+    document.title = 'Track Your Shipment – Global Parcel Xpress Logistics & Freight';
   }, []);
 
   // back/forward, and tracking boxes elsewhere on the page (see SiteForms)

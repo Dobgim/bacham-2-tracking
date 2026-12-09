@@ -65,7 +65,7 @@ function AccountCard() {
 
   const submit = (e) => {
     e.preventDefault();
-    if (form.newPassword.length < 8) return saver.setError('The new password must be at least 8 characters.');
+    if (form.newPassword.length < 12) return saver.setError('The new password must be at least 12 characters.');
     if (form.newPassword !== form.confirm) return saver.setError('The new passwords do not match.');
     return saver.run(async () => {
       await changePassword(user.email, form.currentPassword, form.newPassword);
@@ -93,7 +93,7 @@ function AccountCard() {
         <div className="form-grid">
           <label className="field">
             <span>
-              New password <em className="hint">8+ characters</em>
+              New password <em className="hint">12+ characters</em>
             </span>
             <input type="password" value={form.newPassword} onChange={set('newPassword')} autoComplete="new-password" required />
           </label>
@@ -141,9 +141,8 @@ function EmailsCard({ initial }) {
           </span>
         </label>
         <p className="form-note">
-          When this is off, nothing is sent until you write the subject and message yourself (shipment page → Email customer).
-          After you change a status, the email form opens with a suggested text for you to edit and send. You always receive the
-          receiver&apos;s delivery-instruction notices.
+          Email delivery requires the server-side RESEND_API_KEY and EMAIL_FROM settings. Add both in Vercel before enabling
+          automatic messages or sending a manual email.
         </p>
       </div>
     </section>
@@ -271,13 +270,15 @@ function AdminsCard() {
   const { user } = useAuth();
   const admins = useResource(listAdmins);
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const saver = useSaver();
 
   const grant = (e) => {
     e.preventDefault();
     saver.run(async () => {
-      await grantAdmin(email.trim());
+      await grantAdmin(email.trim(), password);
       setEmail('');
+      setPassword('');
       await admins.reload();
     }, 'Admin access granted.');
   };
@@ -323,17 +324,17 @@ function AdminsCard() {
           </ul>
         )}
         <form className="field" onSubmit={grant}>
-          <span>Give admin access</span>
+          <span>Create admin login</span>
           <div className="inline-form">
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="person@company.com" required />
-            <button type="submit" className="btn btn--dark" disabled={saver.busy || !email}>
-              Grant
+            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Temporary password (12+)" minLength={12} required />
+            <button type="submit" className="btn btn--dark" disabled={saver.busy || !email || password.length < 12}>
+              Create
             </button>
           </div>
         </form>
         <p className="form-note">
-          First create the person's login in Supabase (Authentication → Users → Add user, tick “Auto confirm”), then grant
-          access here with the same email.
+          Share the temporary password securely. The new administrator can sign in at /admin and change it in Settings.
         </p>
       </div>
     </section>
