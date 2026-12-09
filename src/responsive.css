@@ -1,0 +1,133 @@
+/*
+ * Responsive fixes on top of the original theme (hand-written - not regenerated).
+ * Loaded after every theme stylesheet, so equal-specificity rules win.
+ */
+
+/* Never let anything push the page sideways. `clip` (unlike `hidden`) does not
+   create a scroll container, so the sticky header keeps working. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Media never wider than its column */
+#pxl-main img,
+#pxl-main video,
+#pxl-main iframe {
+  max-width: 100%;
+}
+
+/* Long words / URLs wrap instead of overflowing on narrow screens */
+#pxl-main h1,
+#pxl-main h2,
+#pxl-main h3,
+#pxl-main h4,
+#pxl-main p {
+  overflow-wrap: break-word;
+}
+
+/* "Delivery Flexibility" cards: the photo covers the text and slides away on
+   mouse hover. Touch screens cannot hover, so there (and on phones) the photo
+   becomes a banner across the top and the text is always visible. The long
+   selector outranks the page's own `!important` padding rule. */
+@media (hover: none), (max-width: 767px) {
+  body .elementor-18 .elementor-element.elementor-widget-pxl_icon_box .pxl-icon-box.pxl-icon-box3 .pxl-item--inner {
+    padding-top: 222px !important;
+  }
+  body .elementor-18 .elementor-element.elementor-widget-pxl_icon_box .pxl-icon-box.pxl-icon-box3 .pxl-item--bgr,
+  body .elementor-18 .elementor-element.elementor-widget-pxl_icon_box .pxl-icon-box.pxl-icon-box3:hover .pxl-item--bgr {
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 190px !important;
+    transition: none !important;
+  }
+  body .elementor-18 .elementor-element.elementor-widget-pxl_icon_box .pxl-icon-box.pxl-icon-box3 .pxl-item--bgr .bgr {
+    width: 100% !important;
+    height: 100% !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+}
+
+/* Floating "Track & Help" button: compact icon badge on phones so it covers
+   as little content as possible (its label stays for screen readers). */
+@media (max-width: 575px) {
+  #alx-contact-btn {
+    bottom: 14px !important;
+    right: 12px !important;
+  }
+  #alx-contact-btn .alxw-btn-core {
+    gap: 0;
+    padding: 11px 18px 11px 15px;
+  }
+  #alx-contact-btn .alxw-btn-core > div {
+    display: none;
+  }
+  #alx-contact-btn .alxw-truck {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Stats strip under the hero ("120+ Countries", "10M+ Shipments", ...): the
+   items sit side by side with a 65px icon and 40px padding, which clips the
+   text on phones. Stack them with a smaller icon instead. */
+@media (max-width: 575px) {
+  body .elementor-18 .elementor-element.elementor-element-834e86d {
+    --flex-direction: column;
+    --align-items: flex-start;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  body .elementor-18 .elementor-element.elementor-element-834e86d > .elementor-widget {
+    width: calc(100% - 30px) !important;
+    max-width: calc(100% - 30px) !important;
+    margin-left: 15px !important;
+    margin-right: 15px !important;
+  }
+  body .elementor-18 .elementor-element.elementor-element-834e86d > .elementor-widget > .elementor-widget-container {
+    padding: 0 !important;
+  }
+  body .elementor-18 .elementor-element.elementor-element-834e86d .pxl-icon-box .pxl-item--icon {
+    min-width: 52px !important;
+    width: 52px !important;
+    min-height: 52px !important;
+    height: 52px !important;
+  }
+}
+
+/* "Live Chat" in the Track & Help widget is a <button>: undo the theme's
+   global button styles so it looks exactly like the other options. */
+#alx-dropdown button.alxw-opt {
+  justify-content: flex-start;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 15px 20px;
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff;
+  color: inherit;
+  line-height: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  font-weight: 400;
+}
+#alx-dropdown button.alxw-opt:hover {
+  background: #f7f7f7;
+}
+#alx-dropdown button.alxw-opt::before,
+#alx-dropdown button.alxw-opt::after {
+  display: none;
+}
+#alx-dropdown button.alxw-opt .alxw-opt-t span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: none;
+  letter-spacing: normal;
+}
