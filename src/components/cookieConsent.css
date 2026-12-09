@@ -1,48 +1,7 @@
-/* Cookie consent bar + preferences (CookieConsent.jsx). Hand-written. */
-.wbxc-bar,
+/* Cookie preferences dialog (CookieConsent.jsx). Hand-written. */
 .wbxc-panel {
   font-family: 'Geologica', 'Segoe UI', Arial, sans-serif;
   text-align: left;
-}
-.wbxc-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 99999;
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  padding: 24px 28px;
-  background: #131313;
-  color: #e6e6e6;
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
-  animation: wbxc-up 0.35s ease-out both;
-}
-.wbxc-bar__text {
-  flex: 1;
-  min-width: 0;
-}
-.wbxc-bar h2 {
-  margin: 0 0 10px;
-  color: #fff;
-  font-family: inherit;
-  font-size: 20px;
-  font-weight: 600;
-}
-.wbxc-bar p {
-  margin: 0 0 8px;
-  color: #d4d4d4;
-  font-size: 15px;
-  line-height: 1.6;
-}
-.wbxc-bar p:last-child {
-  margin-bottom: 0;
-}
-.wbxc-bar__actions {
-  display: flex;
-  flex-shrink: 0;
-  gap: 10px;
 }
 .wbxc-btn {
   height: auto;
@@ -70,14 +29,6 @@
 .wbxc-btn:hover {
   background: #0b5ee0;
   border-color: #0b5ee0;
-}
-.wbxc-btn--ghost {
-  border-color: #fff;
-  background: transparent;
-}
-.wbxc-btn--ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: #fff;
 }
 .wbxc-btn--ghost-dark {
   border-color: #1a73ff;
@@ -236,53 +187,8 @@
   min-width: 0;
 }
 
-@media (max-width: 1024px) {
-  .wbxc-bar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-    padding: 18px 16px;
-  }
-  .wbxc-bar p {
-    font-size: 14px;
-  }
-  .wbxc-bar__actions .wbxc-btn {
-    flex: 1;
-    min-width: 0;
-  }
-}
 @media (max-width: 480px) {
-  .wbxc-bar {
-    gap: 12px;
-    padding: 14px 14px 16px;
-  }
-  .wbxc-bar h2 {
-    margin-bottom: 6px;
-    font-size: 17px;
-  }
-  .wbxc-bar p {
-    margin-bottom: 6px;
-    font-size: 13px;
-    line-height: 1.5;
-  }
-  .wbxc-bar__actions {
-    gap: 8px;
-  }
-  .wbxc-bar__actions .wbxc-btn {
-    padding: 11px 4px;
-    font-size: 14px;
-  }
   .wbxc-panel__foot .wbxc-btn {
     flex: 1 1 100%;
-  }
-}
-@keyframes wbxc-up {
-  from {
-    transform: translateY(100%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .wbxc-bar {
-    animation: none;
   }
 }

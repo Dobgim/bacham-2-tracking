@@ -3,12 +3,10 @@ import { CATEGORIES, getConsent, setConsent } from '../lib/consent.js';
 import './cookieConsent.css';
 
 /*
- * Cookie consent bar ("We value your privacy") with Customise / Reject All /
- * Accept All. Shown until the visitor chooses; "Cookie Settings" in the footer
- * (any element with data-cookie-settings) opens the preferences again.
+ * Keep cookie preferences available from the footer without showing a
+ * blocking consent banner on page load.
  */
 export default function CookieConsent() {
-  const [bar, setBar] = useState(false);
   const [panel, setPanel] = useState(false);
   const [prefs, setPrefs] = useState(() => {
     const c = getConsent();
@@ -16,17 +14,13 @@ export default function CookieConsent() {
   });
 
   useEffect(() => {
-    const t = setTimeout(() => !getConsent() && setBar(true), 1800);
     const onClick = (e) => {
       if (!e.target.closest?.('[data-cookie-settings]')) return;
       e.preventDefault();
       setPanel(true);
     };
     document.addEventListener('click', onClick);
-    return () => {
-      clearTimeout(t);
-      document.removeEventListener('click', onClick);
-    };
+    return () => document.removeEventListener('click', onClick);
   }, []);
 
   useEffect(() => {
@@ -39,41 +33,12 @@ export default function CookieConsent() {
   const save = (choice) => {
     setConsent(choice);
     setPrefs({ functional: choice.functional, analytics: choice.analytics, marketing: choice.marketing });
-    setBar(false);
     setPanel(false);
   };
   const all = (on) => save({ functional: on, analytics: on, marketing: on });
 
   return (
     <>
-      {bar && !panel && (
-        <div className="wbxc-bar" role="region" aria-label="Cookie consent">
-          <div className="wbxc-bar__text">
-            <h2>We value your privacy</h2>
-            <p>
-              We use cookies and similar technologies to improve website functionality, understand how visitors use our
-              website, and support our marketing and business development efforts. Some technologies may help us identify
-              the companies and individuals visiting our website.
-            </p>
-            <p>
-              You can accept all cookies, manage your preferences, or decline non-essential cookies. You can change your
-              preferences at any time.
-            </p>
-          </div>
-          <div className="wbxc-bar__actions">
-            <button type="button" className="wbxc-btn wbxc-btn--ghost" onClick={() => setPanel(true)}>
-              Customise
-            </button>
-            <button type="button" className="wbxc-btn" onClick={() => all(false)}>
-              Reject All
-            </button>
-            <button type="button" className="wbxc-btn" onClick={() => all(true)}>
-              Accept All
-            </button>
-          </div>
-        </div>
-      )}
-
       {panel && (
         <div className="wbxc-backdrop" onClick={() => setPanel(false)}>
           <div
