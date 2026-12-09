@@ -48,6 +48,16 @@ The required server-side variables are:
 - `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD` — create the first
   admin on the first request (password must be at least 12 characters).
 
+To generate `SESSION_SECRET` in PowerShell, run:
+
+```powershell
+$bytes = New-Object byte[] 48
+$rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($bytes)
+[Convert]::ToBase64String($bytes)
+$rng.Dispose()
+```
+
 Optional variables:
 
 - `RESEND_API_KEY` and `EMAIL_FROM` — optional; required for email notifications.
