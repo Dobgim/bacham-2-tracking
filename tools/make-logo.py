@@ -5,10 +5,9 @@ red route arc, paired with a clean two-line wordmark.
   python tools/make-logo.py
 
 Writes (same sizes as the files they replaced, so no layout changes):
-  public/uploads/2026/02/wbx-logo.webp, wbx-logo-light.webp    722x206
-  public/wp-content/themes/carryon/assets/img/wbx-logo.png, wbx-logo-light.png
-  public/uploads/2026/02/wbx-favicon.png                        browser tab icon
-  public/admin-icons/wbx-*.png                                  app icons
+  public/uploads/2026/02/global-parcel-xpress-logo*.webp       722x206
+  public/uploads/global-parcel-xpress-favicon.png               browser tab icon
+  public/admin-icons/global-parcel-xpress-*.png                 app icons
 and tools/brand/ (mark + logo at large size, for photos and print).
 Needs Pillow and the Windows Bahnschrift font.
 """
@@ -152,17 +151,17 @@ def icon(size, safe, with_name=True):
 
 if __name__ == "__main__":
     dark, light = wordmark("dark"), wordmark("light")
-    dark.save(PUB / "uploads/2026/02/wbx-logo.webp", quality=92)
-    light.save(PUB / "uploads/2026/02/wbx-logo-light.webp", quality=92)
-    dark.save(PUB / "wp-content/themes/carryon/assets/img/wbx-logo.png", optimize=True)
-    light.save(PUB / "wp-content/themes/carryon/assets/img/wbx-logo-light.png", optimize=True)
-    mark(128, "dark").save(PUB / "uploads/2026/02/wbx-favicon.png", optimize=True)
+    dark.save(PUB / "uploads/2026/02/global-parcel-xpress-logo.webp", quality=92)
+    light.save(PUB / "uploads/2026/02/global-parcel-xpress-logo-light.webp", quality=92)
+    dark.save(PUB / "wp-content/themes/carryon/assets/img/global-parcel-xpress-logo.png", optimize=True)
+    light.save(PUB / "wp-content/themes/carryon/assets/img/global-parcel-xpress-logo-light.png", optimize=True)
+    mark(128, "dark").save(PUB / "global-parcel-xpress-favicon.png", optimize=True)
 
     icons = PUB / "admin-icons"
-    icon(512, 0.76, with_name=False).save(icons / "wbx-icon-512.png", optimize=True)
-    icon(192, 0.76, with_name=False).save(icons / "wbx-icon-192.png", optimize=True)
-    icon(180, 0.62, with_name=False).save(icons / "wbx-apple-touch-icon.png", optimize=True)
-    icon(512, 0.5, with_name=False).save(icons / "wbx-icon-maskable-512.png", optimize=True)
+    icon(512, 0.76, with_name=False).save(icons / "global-parcel-xpress-icon-512.png", optimize=True)
+    icon(192, 0.76, with_name=False).save(icons / "global-parcel-xpress-icon-192.png", optimize=True)
+    icon(180, 0.62, with_name=False).save(icons / "global-parcel-xpress-apple-touch-icon.png", optimize=True)
+    icon(512, 0.5, with_name=False).save(icons / "global-parcel-xpress-icon-maskable-512.png", optimize=True)
 
     OUT_BRAND.mkdir(exist_ok=True)
     mark(1024, "dark").save(OUT_BRAND / "mark-1024.png")

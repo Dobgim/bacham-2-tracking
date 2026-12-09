@@ -104,7 +104,7 @@ function Layout() {
     <div className={`shell${menuOpen ? ' shell--menu' : ''}`}>
       <aside className="sidebar">
         <div className="sidebar__brand">
-          <img src="/uploads/2026/02/wbx-logo-light.webp" alt="Global Parcel Xpress" />
+          <img src="/uploads/2026/02/global-parcel-xpress-logo-light.webp" alt="Global Parcel Xpress" />
           <span className="sidebar__tag">Admin</span>
         </div>
         <nav className="sidebar__nav">

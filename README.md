@@ -29,18 +29,38 @@ automatically on the first API request.
 
 ## Deploy on Vercel
 
-Import this repository in Vercel and deploy — `vercel.json` sets the framework
-(Vite), build command, `dist` output and `/admin` rewrites. Connect a Neon
-Postgres database and set these server-side environment variables in Vercel:
+1. In Neon, create a project and database. Open **Connect**, choose the
+   database, branch, and role, enable **Pooled connection**, then copy the
+   PostgreSQL connection string. Keep it private.
+2. In Vercel, import this GitHub repository (or open its existing project).
+   Go to **Project Settings → Environment Variables** and add the values
+   below for **Production**. Add them to Preview too only if you use preview
+   deployments.
+3. Save the variables and redeploy from **Deployments**. The first API request
+   creates the database schema and, if there is no admin yet, the bootstrap
+   administrator. The dashboard is at `/admin/login`.
+
+The required server-side variables are:
 
 - `DATABASE_URL` — Neon pooled PostgreSQL connection string.
-- `SESSION_SECRET` — a random secret of at least 32 characters.
+- `SESSION_SECRET` — a random secret of at least 32 characters; generate it
+  locally and do not reuse an account password.
 - `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD` — create the first
   admin on the first request (password must be at least 12 characters).
+
+Optional variables:
+
 - `RESEND_API_KEY` and `EMAIL_FROM` — optional; required for email notifications.
 - `PUBLIC_SITE_URL` — optional base URL used in shipment emails.
 - `VITE_GOOGLE_MAPS_API_KEY` — optional fallback; the key can also be saved in
-  Admin → Settings. Restrict it to your Vercel domain in Google Cloud.
+  Admin → Settings. Create it in Google Cloud Console → **APIs & Services →
+  Credentials**, enable the Maps APIs used by the site, and restrict it to your
+  website's referrer domain.
+
+The Neon string is copied from Neon; `SESSION_SECRET` is a secret you generate
+yourself. Resend API keys come from the Resend dashboard, and `EMAIL_FROM`
+must use a sender domain verified there. Never put database credentials or
+session secrets in the repository or send them in chat.
 
 The database schema is created automatically. The `api/` Node.js Function and
 the Vite website share the same domain and admin session cookie.

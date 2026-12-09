@@ -22,8 +22,13 @@ NAVY = (24, 36, 120, 255)
 
 def original(name):
     """Use the current branded photo and replace its previous branding."""
-    outputs = {"h4-5.webp": "h4-5-wbx.webp", "h4-8-1.webp": "h4-8-1-wbx.webp"}
-    return Image.open(UP / outputs[name]).convert("RGB")
+    outputs = {
+        "h4-5.webp": ("h4-5-global-parcel.webp", "h4-5-wbx.webp"),
+        "h4-8-1.webp": ("h4-8-1-global-parcel.webp", "h4-8-1-wbx.webp"),
+    }
+    current, previous = outputs[name]
+    source = UP / current
+    return Image.open(source if source.exists() else UP / previous).convert("RGB")
 
 
 def font(size, weight="Bold"):
@@ -154,7 +159,18 @@ def mono_mark(size):
 def watermark(name, out_name):
     """Old faint/solid brand-mark decorations redrawn with the new mark: same
     canvas, same place, same colour and opacity."""
-    old = Image.open(UP / out_name).convert("RGBA")
+    source = UP / out_name
+    if not source.exists():
+        previous = {
+            "bggg.png": "bggg-wbx.png",
+            "lg.png": "lg-wbx.png",
+            "qttt.png": "qttt-wbx.png",
+            "h4-7-1.webp": "h4-7-1-wbx.webp",
+        }
+        source = UP / previous.get(name, name)
+        if not source.exists():
+            source = UP / name
+    old = Image.open(source).convert("RGBA")
     a = np.asarray(old)[..., 3]
     ys, xs = np.nonzero(a)
     x0, y0, x1, y1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
@@ -177,10 +193,10 @@ def watermark(name, out_name):
 
 
 WATERMARKS = {
-    "bggg.png": "bggg-wbx.png",
-    "lg.png": "lg-wbx.png",
-    "qttt.png": "qttt-wbx.png",
-    "h4-7-1.webp": "h4-7-1-wbx.webp",
+    "bggg.png": "bggg-global-parcel.png",
+    "lg.png": "lg-global-parcel.png",
+    "qttt.png": "qttt-global-parcel.png",
+    "h4-7-1.webp": "h4-7-1-global-parcel.webp",
 }
 
 
@@ -188,9 +204,9 @@ if __name__ == "__main__" and "--hero" not in __import__("sys").argv:
     for old_name, new_name in WATERMARKS.items():
         watermark(old_name, new_name)
     t = truck()
-    t.save(UP / "h4-5-wbx.webp", quality=88)
+    t.save(UP / "h4-5-global-parcel.webp", quality=88)
     b = boxes()
-    b.save(UP / "h4-8-1-wbx.webp", quality=88)
+    b.save(UP / "h4-8-1-global-parcel.webp", quality=88)
     print("photos written")
 
 
@@ -207,7 +223,7 @@ def hero_trucks():
     alpha = np.clip(0.92 - 0.95 * x, 0.18, 0.92)       # dark on the left, lighter on the right
     navy = np.array([17, 25, 78], np.float32)
     out = np.asarray(img).astype(np.float32) * (1 - alpha) + navy * alpha
-    Image.fromarray(out.astype(np.uint8)).save(ROOT / "public/uploads/2026/03/wbx-hero-trucks.webp", quality=86)
+    Image.fromarray(out.astype(np.uint8)).save(ROOT / "public/uploads/2026/03/global-parcel-xpress-hero-trucks.webp", quality=86)
     print("hero written")
 
 

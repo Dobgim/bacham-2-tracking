@@ -28,7 +28,7 @@ export default function SidePanel() {
                   <div className="elementor-widget-container">
                     <div className="pxl-logo " data-wow-delay="ms">
                       <a href="/">
-                        <img src="/uploads/2026/02/wbx-logo.webp" className="attachment-full" alt="Global Parcel Xpress" />
+                        <img src="/uploads/2026/02/global-parcel-xpress-logo.webp" className="attachment-full" alt="Global Parcel Xpress" />
                       </a>
                     </div>
                   </div>

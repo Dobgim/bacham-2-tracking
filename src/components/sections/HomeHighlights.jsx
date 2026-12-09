@@ -32,7 +32,7 @@ const SERVICES = [
   },
   {
     title: 'Road Freight & Trucking',
-    img: '/uploads/2026/03/h4-5-wbx.webp',
+    img: '/uploads/2026/03/h4-5-global-parcel.webp',
     icon: 'truck',
     href: '/services#road-freight',
     text: 'Reliable full-truckload and part-load delivery across the United States, driven by experienced carriers and supported by our 24/7 operations team.',

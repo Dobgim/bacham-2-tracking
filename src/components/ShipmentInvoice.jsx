@@ -163,7 +163,7 @@ export default function ShipmentInvoice({ shipment: s, invoice, company = {} }) 
         <article className="wbi" ref={sheet} data-invoice-sheet>
           <header className="wbi-head">
             <div className="wbi-brand">
-              <img src="/uploads/2026/02/wbx-logo.webp" alt={companyName} />
+              <img src="/uploads/2026/02/global-parcel-xpress-logo.webp" alt={companyName} />
               <div className="wbi-brand__lines">
                 {companyLines.map((line) => (
                   <span key={line}>{line}</span>
