@@ -119,7 +119,7 @@ export default function SidePanel() {
                         </div>
                         <div className="content-right">
                           <h5 className="pxl-item--title el-empty">Contact Us</h5>
-                          <p className="pxl-item--description">{" +1 (904) 567-6548 support@globalparcelxpress.com "}</p>
+                          <p className="pxl-item--description">support@globalparcelxpress.com</p>
                         </div>
                       </div>
                     </div>

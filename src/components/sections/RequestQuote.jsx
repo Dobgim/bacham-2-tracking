@@ -374,7 +374,7 @@ export default function RequestQuote() {
                     </svg>
                   </a>
                   {" "}
-                  <span className="pxl-icon-label">+1 (904) 567-6548 support@globalparcelxpress.com</span>
+                  <a className="pxl-icon-label" href="mailto:support@globalparcelxpress.com">support@globalparcelxpress.com</a>
                 </div>
               </div>
             </div>

@@ -1,6 +1,6 @@
 """
-Draws the Global Parcel Xpress logo: a globe with a red arc and arrow, next
-to the company name.
+Draws the Global Parcel Xpress logo: a parcel centered on a globe with a
+red route arc, paired with a clean two-line wordmark.
 
   python tools/make-logo.py
 
@@ -39,63 +39,61 @@ def font(size, weight="Bold"):
 
 
 def mark(size, variant):
-    """Square brand mark. variant 'dark' = navy globe (for light backgrounds),
-    'light' = white globe (for navy backgrounds)."""
+    """Globe-and-parcel mark in dark or light colors."""
     S = size * SS
     globe_fill = NAVY if variant == "dark" else WHITE
     grid = WHITE if variant == "dark" else NAVY
     img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    cx, cy, r = S * 0.5, S * 0.5, S * 0.40
 
-    cx, cy, r = S * 0.47, S * 0.53, S * 0.36
-    # globe + grid, clipped to the circle
     globe = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     g = ImageDraw.Draw(globe)
     g.ellipse((cx - r, cy - r, cx + r, cy + r), fill=globe_fill)
-    lw = max(2, round(S * 0.022))
-    g.ellipse((cx - r * 0.42, cy - r, cx + r * 0.42, cy + r), outline=grid, width=lw)   # meridian
-    g.line((cx, cy - r, cx, cy + r), fill=grid, width=lw)
-    g.line((cx - r, cy, cx + r, cy), fill=grid, width=lw)                              # equator
-    for k in (-0.5, 0.5):                                                               # latitudes
+    lw = max(2, round(S * 0.018))
+    g.ellipse((cx - r * 0.45, cy - r, cx + r * 0.45, cy + r), outline=grid, width=lw)
+    g.line((cx - r, cy, cx + r, cy), fill=grid, width=lw)
+    for k in (-0.48, 0.48):
         y = cy + k * r
         half = math.sqrt(1 - k * k) * r
-        g.line((cx - half, y, cx + half, y), fill=grid, width=lw)
+        g.arc((cx - half, y - r * 0.22, cx + half, y + r * 0.22), 0, 180, fill=grid, width=lw)
     mask = Image.new("L", (S, S), 0)
     ImageDraw.Draw(mask).ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
     img.paste(globe, (0, 0), mask)
 
-    # the bridge: a red arc over the globe, tilted, ending in an arrow head
-    aw = round(S * 0.075)
-    box = (S * 0.02, S * 0.30, S * 0.98, S * 1.02)
-    start, end = 192, 318
-    rx, ry = (box[2] - box[0]) / 2, (box[3] - box[1]) / 2
-    ccx, ccy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
-    th = math.radians(end)
-    ex = ccx + (rx - aw / 2) * math.cos(th)
-    ey = ccy + (ry - aw / 2) * math.sin(th)
-    tx, ty = -rx * math.sin(th), ry * math.cos(th)
-    n = math.hypot(tx, ty); tx, ty = tx / n, ty / n
-    px, py = -ty, tx
+    points = []
+    for i in range(41):
+        t = i / 40
+        one = (1 - t) ** 2
+        two = 2 * (1 - t) * t
+        three = t ** 2
+        points.append((
+            one * S * 0.12 + two * S * 0.08 + three * S * 0.83,
+            one * S * 0.63 + two * S * 0.08 + three * S * 0.24,
+        ))
+    arc = ImageDraw.Draw(img)
+    arc.line(points, fill=RED, width=round(S * 0.045), joint="curve")
+    ex, ey = points[-1]
+    angle = math.atan2(ey - points[-2][1], ex - points[-2][0])
+    head, wing = S * 0.11, S * 0.065
+    arc.polygon([
+        (ex + math.cos(angle) * head, ey + math.sin(angle) * head),
+        (ex + math.cos(angle + 2.45) * wing, ey + math.sin(angle + 2.45) * wing),
+        (ex + math.cos(angle - 2.45) * wing, ey + math.sin(angle - 2.45) * wing),
+    ], fill=RED)
 
-    def draw_arc(draw, color, grow):
-        """The arc and its arrow head; grow > 0 draws a wider outline (the gap)."""
-        b = (box[0] - grow, box[1] - grow, box[2] + grow, box[3] + grow)
-        draw.arc(b, start - 2 * (grow > 0), end, fill=color, width=aw + 2 * grow)
-        head = aw * 1.9 + grow * 2.2
-        draw.polygon([
-            (ex + tx * head, ey + ty * head),
-            (ex + px * head * 0.62, ey + py * head * 0.62),
-            (ex - px * head * 0.62, ey - py * head * 0.62),
-        ], fill=color)
-
-    arc = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    draw_arc(ImageDraw.Draw(arc), RED, 0)
-    # a thin gap around the arc where it crosses the globe, so it reads as passing in front
-    gap = Image.new("L", (S, S), 0)
-    draw_arc(ImageDraw.Draw(gap), 255, round(S * 0.018))
-    arc = arc.rotate(24, resample=Image.BICUBIC, center=(cx, cy))
-    gap = gap.rotate(24, resample=Image.BICUBIC, center=(cx, cy))
-    img = Image.composite(Image.new("RGBA", (S, S), (0, 0, 0, 0)), img, gap)
-    img.alpha_composite(arc)
+    bw, bh = r * 0.94, r * 0.76
+    top = cy - bh * 0.45
+    left, right = cx - bw / 2, cx + bw / 2
+    front = [
+        (left, top + bh * 0.22), (cx, top), (right, top + bh * 0.22),
+        (right, top + bh * 0.82), (cx, top + bh), (left, top + bh * 0.82),
+    ]
+    parcel = ImageDraw.Draw(img)
+    parcel.polygon(front, fill=grid, outline=globe_fill)
+    parcel.line((left, top + bh * 0.22, left, top + bh * 0.82, cx, top + bh), fill=globe_fill, width=lw)
+    parcel.line((right, top + bh * 0.22, right, top + bh * 0.82, cx, top + bh), fill=globe_fill, width=lw)
+    parcel.line((cx, top, cx, top + bh * 0.48), fill=globe_fill, width=lw)
+    parcel.line((left, top + bh * 0.22, cx, top + bh * 0.48, right, top + bh * 0.22), fill=globe_fill, width=lw)
     return img.resize((size, size), Image.LANCZOS)
 
 
@@ -158,11 +156,11 @@ if __name__ == "__main__":
     light.save(PUB / "uploads/2026/02/wbx-logo-light.webp", quality=92)
     dark.save(PUB / "wp-content/themes/carryon/assets/img/wbx-logo.png", optimize=True)
     light.save(PUB / "wp-content/themes/carryon/assets/img/wbx-logo-light.png", optimize=True)
-    mark(64, "dark").save(PUB / "uploads/2026/02/wbx-favicon.png", optimize=True)
+    mark(128, "dark").save(PUB / "uploads/2026/02/wbx-favicon.png", optimize=True)
 
     icons = PUB / "admin-icons"
-    icon(512, 0.86).save(icons / "wbx-icon-512.png", optimize=True)
-    icon(192, 0.86).save(icons / "wbx-icon-192.png", optimize=True)
+    icon(512, 0.76, with_name=False).save(icons / "wbx-icon-512.png", optimize=True)
+    icon(192, 0.76, with_name=False).save(icons / "wbx-icon-192.png", optimize=True)
     icon(180, 0.62, with_name=False).save(icons / "wbx-apple-touch-icon.png", optimize=True)
     icon(512, 0.5, with_name=False).save(icons / "wbx-icon-maskable-512.png", optimize=True)
 

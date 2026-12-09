@@ -325,7 +325,6 @@ export function ContactPage() {
       .then((v) => setS(v || {}))
       .catch(() => {});
   }, []);
-  const phone = s.companyPhone || '+1 (904) 567-6548';
   const email = s.companyEmail || 'support@globalparcelxpress.com';
   const address = s.companyAddress || '8490 Avenida de la Fuente, San Diego, CA 92154';
 
@@ -340,12 +339,6 @@ export function ContactPage() {
           <path d="M3 7l9 6 9-6" />
         </>
       ),
-    },
-    {
-      title: 'Call us',
-      body: <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a>,
-      note: 'Monday – Saturday, 7:30 – 17:30.',
-      icon: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
     },
     {
       title: 'Visit us',
@@ -471,7 +464,6 @@ export function PoliciesPage() {
             <div className="tjp-policies__help">
               <strong>Questions about a charge or refund?</strong>
               <span>Our customer service team is happy to help.</span>
-              <a href="tel:+19045676548">+1 (904) 567-6548</a>
               <a href="mailto:support@globalparcelxpress.com">support@globalparcelxpress.com</a>
             </div>
           </nav>

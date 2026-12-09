@@ -148,7 +148,7 @@ export default function TrackPage() {
     else setCode(next);
   };
 
-  const phone = settings?.companyPhone || '+1 (904) 567-6548';
+  const supportEmail = settings?.companyEmail || 'support@globalparcelxpress.com';
 
   return (
     <div id="pxl-main" className="tjt tjt-page">
@@ -217,7 +217,7 @@ export default function TrackPage() {
             <strong>No shipment found</strong>
             <span>
               We couldn't find a shipment with the tracking number “{code.toUpperCase()}”. Please check the number and try again,
-              or contact our support team on {phone}.
+              or email our support team at <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.
             </span>
           </div>
         )}

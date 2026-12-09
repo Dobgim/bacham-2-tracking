@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS settings (
   company_name text NOT NULL DEFAULT 'Global Parcel Xpress',
   company_address text NOT NULL DEFAULT '',
   company_phone text NOT NULL DEFAULT '',
-  company_email text NOT NULL DEFAULT '',
+  company_email text NOT NULL DEFAULT 'support@globalparcelxpress.com',
   company_website text NOT NULL DEFAULT '',
   currency text NOT NULL DEFAULT 'USD',
   tax_rate numeric NOT NULL DEFAULT 0 CHECK (tax_rate BETWEEN 0 AND 100),
@@ -22,7 +22,11 @@ CREATE TABLE IF NOT EXISTS settings (
   auto_emails boolean NOT NULL DEFAULT false,
   updated_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE settings ALTER COLUMN company_email SET DEFAULT 'support@globalparcelxpress.com';
 INSERT INTO settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
+UPDATE settings
+SET company_email = 'support@globalparcelxpress.com'
+WHERE btrim(company_email) = '';
 
 CREATE TABLE IF NOT EXISTS shipments (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

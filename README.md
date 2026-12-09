@@ -10,7 +10,7 @@ or local database is used.
 | `/` | The website (same design, images and animations as the original) |
 | `/track` | Tracking page — search a tracking number, live map, status and history |
 | `/track?code=GPX1234567890` | Tracking page for one shipment (invoice QR codes link here; old `/?track=` links redirect) |
-| `/admin` | Admin dashboard (secure server-side sign-in) |
+| `/admin/login` | Admin dashboard sign-in (secure server-side authentication) |
 
 ## Run locally
 
@@ -47,6 +47,9 @@ the Vite website share the same domain and admin session cookie.
 This setup starts with an empty database; it does not import Supabase records.
 Remove `BOOTSTRAP_ADMIN_PASSWORD` from Vercel after the first request creates
 the initial administrator.
+The bootstrap credentials only create an administrator when the database has
+none; they do not reset an existing admin password. Keep the password in Vercel
+environment settings only, never in source control.
 
 After the first deploy, restrict your Google Maps key (Google Cloud → APIs &
 Services → Credentials) to your Vercel domain and `localhost`.

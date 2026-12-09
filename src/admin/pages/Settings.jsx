@@ -189,7 +189,7 @@ function CompanyCard({ initial }) {
     company_name: initial.company_name || '',
     company_address: initial.company_address || '',
     company_phone: initial.company_phone || '',
-    company_email: initial.company_email || '',
+    company_email: initial.company_email || 'support@globalparcelxpress.com',
     company_website: initial.company_website || '',
     currency: initial.currency || 'USD',
     tax_rate: initial.tax_rate ?? 0,

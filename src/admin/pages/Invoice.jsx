@@ -100,7 +100,7 @@ export default function Invoice() {
   const t = computeInvoice({ ...inv, taxRate: inv.taxRate ?? co.tax_rate });
   const money = (v) => formatMoney(v, currency);
   const statusKey = t.status.toLowerCase().replace(/\s+/g, '-');
-  const companyLines = [co.company_address, co.company_phone, co.company_email, co.company_website].filter(Boolean);
+  const companyLines = [co.company_address, co.company_email, co.company_website].filter(Boolean);
 
   return (
     <div className="invoice-page">
@@ -283,7 +283,7 @@ export default function Invoice() {
           <span>
             Thank you for shipping with <strong>{co.company_name}</strong>.
           </span>
-          <span>{[co.company_phone, co.company_email].filter(Boolean).join('  ·  ')}</span>
+          <span>{[co.company_email].filter(Boolean).join('  ·  ')}</span>
         </footer>
       </article>
     </div>

@@ -137,7 +137,7 @@ export default function ShipmentInvoice({ shipment: s, invoice, company = {} }) 
     ['Contents', s.packageDescription],
   ].filter(([, v]) => v);
 
-  const companyLines = [company.companyAddress, company.companyPhone, company.companyEmail, siteUrl(company).replace(/^https?:\/\//, '')].filter(Boolean);
+  const companyLines = [company.companyAddress, company.companyEmail, siteUrl(company).replace(/^https?:\/\//, '')].filter(Boolean);
   const payStatus = hasCharges ? t.status : '';
   const payKey = payStatus.toLowerCase().replace(/\s+/g, '-');
 

@@ -74,10 +74,9 @@ export default function SecurityServices() {
             </p>
             <div className="security-contact">
               <a className="security-button" href="/contact">Contact Us Today</a>
-              <span className="security-contact__phone" aria-hidden="true">☎</span>
               <span>
-                <span className="security-contact__label">Call for help</span>
-                <a href="tel:+19045676548">+1 (904) 567-6548</a>
+                <span className="security-contact__label">Email for help</span>
+                <a href="mailto:support@globalparcelxpress.com">support@globalparcelxpress.com</a>
               </span>
             </div>
           </div>
