@@ -25,9 +25,9 @@ export default function Home() {
     <ThemePage>
       <Hero />
       <TrustedPartners />
+      <CoreServices />
       <SecurityServices />
       <TrackShipment />
-      <CoreServices />
       <ValueProps />
       <GetStarted />
       <ServicesIntro />
