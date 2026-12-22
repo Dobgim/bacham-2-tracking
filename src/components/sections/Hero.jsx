@@ -21,21 +21,6 @@ export default function Hero() {
             data-e-type="container"
           >
             <div
-              className="elementor-element elementor-element-9bbe48d pxl-none overflow-visible elementor-widget elementor-widget-pxl_text_editor"
-              data-id="9bbe48d"
-              data-element_type="widget"
-              data-e-type="widget"
-              data-widget_type="pxl_text_editor.default"
-            >
-              <div className="elementor-widget-container">
-                <div className="pxl-text-editor default ">
-                  <div className="pxl-item--inner  " data-wow-delay="ms">
-                    <p>Support: support@globalparcelxpress.com</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
               className="elementor-element elementor-element-f9a4949 elementor-widget__width-auto elementor-hidden-tablet_extra elementor-hidden-tablet elementor-hidden-mobile pxl-none overflow-visible elementor-widget elementor-widget-pxl_anchor"
               data-id="f9a4949"
               data-element_type="widget"

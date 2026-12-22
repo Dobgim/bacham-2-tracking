@@ -157,7 +157,7 @@ export default function Header() {
                       >
                         <div className="elementor-widget-container">
                           <div className="pxl-icon-list pxl-icon1  style-4   " data-wow-delay="ms">
-                            <a className="elementor-repeater-item-0750f53 " href="/contact">
+                            <a className="elementor-repeater-item-0750f53 " href="mailto:support@globalparcelxpress.com" aria-label="Email support">
                               <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none">
                                 <path
                                   d="M11.7 10.4V6.5C11.7 5.12087 11.1524 3.79799 10.1772 2.8228C9.20201 1.84761 7.87913 1.3 6.5 1.3C5.12087 1.3 3.79799 1.84761 2.8228 2.8228C1.84761 3.79799 1.3 5.12087 1.3 6.5V10.4C1.3 10.759 1.00899 11.05 0.65 11.05C0.291015 11.05 0 10.759 0 10.4V6.5C2.56882e-08 4.77609 0.684676 3.12265 1.90366 1.90366C3.12265 0.684676 4.77609 0 6.5 0C8.22391 0 9.87735 0.684676 11.0963 1.90366C12.3153 3.12265 13 4.77609 13 6.5V10.4C13 10.759 12.709 11.05 12.35 11.05C11.991 11.05 11.7 10.759 11.7 10.4Z"
@@ -170,7 +170,9 @@ export default function Header() {
                               </svg>
                             </a>
                             {" "}
-                            <span className="pxl-icon-label">Support</span>
+                            <span className="pxl-icon-label">
+                              <a href="mailto:support@globalparcelxpress.com" style={{ color: 'inherit' }}>support@globalparcelxpress.com</a>
+                            </span>
                           </div>
                         </div>
                       </div>
