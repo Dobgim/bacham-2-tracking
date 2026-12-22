@@ -222,7 +222,7 @@ export function ValueProps() {
           </a>
         </div>
         <div className="wbxh-values__media">
-          <img src="/uploads/2026/02/h1-10.webp" alt="Global Parcel Xpress distribution centre with trucks at the loading bays" loading="lazy" />
+          <img src="/uploads/2026/12/cargo-terminal-aerial.webp" alt="Aerial view of a container terminal with a cargo ship at the quay" loading="lazy" />
           <div className="wbxh-values__badge">
             <strong>24/7</strong>
             <span>Live tracking &amp; support</span>
