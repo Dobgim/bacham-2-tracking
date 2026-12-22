@@ -35,11 +35,16 @@ function usePageMeta(title, description) {
   }, [title, description]);
 }
 
-function PageHero({ title, crumb, lede, children }) {
+const BANNER = (name) => `/uploads/2026/12/banners/${name}.webp`;
+
+function PageHero({ title, crumb, lede, image, children }) {
   const crumbs = Array.isArray(crumb) ? crumb : [{ label: crumb || title }];
   return (
     <div className="tjt tjt-pagehero">
-      <section className="tjt-hero">
+      <section
+        className={image ? 'tjt-hero tjt-hero--photo' : 'tjt-hero'}
+        style={image ? { '--hero-img': `url(${image})` } : undefined}
+      >
         <span className="tjt-hero__stripe" aria-hidden="true" />
         <div className="tjt-container">
           <nav className="tjt-crumbs" aria-label="Breadcrumb">
@@ -90,7 +95,7 @@ export function AboutPage() {
     <ThemePage
       before={
         <PageHero
-          title="About Us"
+          title="About Us" image={BANNER('about')}
           lede={`${SITE} bridges businesses to the world — experienced people, clear communication and reliable delivery on every shipment.`}
         />
       }
@@ -190,7 +195,7 @@ export function ServicesPage() {
     <ThemePage
       before={
         <PageHero
-          title="Our Services"
+          title="Our Services" image={BANNER('services')}
           lede="Freight and transportation, warehousing, e-commerce fulfillment and supply chain support — built around your business."
         />
       }
@@ -241,7 +246,7 @@ export function NewsPage() {
   usePageMeta('News & Insights', `Logistics news, delivery insights and shipping tips from ${SITE}.`);
   return (
     <div id="pxl-main">
-      <PageHero title="News & Insights" crumb="News" lede="Logistics trends, delivery insights and practical shipping advice from our team." />
+      <PageHero title="News & Insights" image={BANNER('news')} crumb="News" lede="Logistics trends, delivery insights and practical shipping advice from our team." />
       <section className="tjp tjp-wrap">
         <div className="tjp-container">
           <div className="tjp-grid">
@@ -265,7 +270,7 @@ export function NewsDetailPage({ slug }) {
   const more = POSTS.filter((p) => p !== post).slice(0, 3);
   return (
     <div id="pxl-main">
-      <PageHero title={post.title} crumb={[{ label: 'News', href: '/news' }, { label: 'Article' }]} lede={`${formatPostDate(post.date)} · ${post.tags.join(' · ')}`} />
+      <PageHero title={post.title} image={BANNER('news')} crumb={[{ label: 'News', href: '/news' }, { label: 'Article' }]} lede={`${formatPostDate(post.date)} · ${post.tags.join(' · ')}`} />
       <section className="tjp tjp-wrap">
         <div className="tjp-container tjp-narrow">
           <article className="tjp-article">
@@ -357,7 +362,7 @@ export function ContactPage() {
     <ThemePage
       before={
         <>
-          <PageHero title="Contact Us" lede="Questions, quotes or shipment support — our team usually replies within a few hours." />
+          <PageHero title="Contact Us" image={BANNER('contact')} lede="Questions, quotes or shipment support — our team usually replies within a few hours." />
           <section className="tjp tjp-wrap">
             <div className="tjp-container">
               <div className="tjp-grid">
@@ -451,7 +456,7 @@ export function PoliciesPage() {
 
   return (
     <div id="pxl-main">
-      <PageHero title="Our Policies" crumb="Policies" lede="Clear terms on shipping fees, refunds and pet transport — so you always know what to expect." />
+      <PageHero title="Our Policies" image={BANNER('policies')} crumb="Policies" lede="Clear terms on shipping fees, refunds and pet transport — so you always know what to expect." />
       <section className="tjp tjp-wrap tjp-wrap--tint">
         <div className="tjp-container tjp-policies">
           <nav className="tjp-policies__menu" aria-label="Policies">
@@ -508,7 +513,7 @@ export function SitemapPage() {
   usePageMeta('Site Map', `Every page on the ${SITE} website.`);
   return (
     <div id="pxl-main">
-      <PageHero title="Site Map" lede="Every page on our website in one place." />
+      <PageHero title="Site Map" image={BANNER('sitemap')} lede="Every page on our website in one place." />
       <section className="tjp tjp-wrap">
         <div className="tjp-container tjp-narrow">
           <ul className="tjp-sitemap">
@@ -528,7 +533,7 @@ export function NotFoundPage() {
   usePageMeta('Page Not Found');
   return (
     <div id="pxl-main">
-      <PageHero title="Page Not Found" crumb="404" lede="The page you are looking for has moved or doesn't exist.">
+      <PageHero title="Page Not Found" image={BANNER('not-found')} crumb="404" lede="The page you are looking for has moved or doesn't exist.">
         <div className="tjp-hero-actions">
           <a className="tjp-btn" href="/">
             Back to Home

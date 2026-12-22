@@ -36,6 +36,13 @@
   color: #fff;
   text-align: center;
 }
+/* Page banners with a cargo photo behind a neutral dark overlay. */
+.tjt .tjt-hero.tjt-hero--photo {
+  background:
+    linear-gradient(180deg, rgba(12, 13, 16, 0.62) 0%, rgba(12, 13, 16, 0.72) 100%),
+    var(--hero-img) center / cover no-repeat,
+    #15161a;
+}
 .tjt .tjt-hero__stripe {
   position: absolute;
   top: 0;

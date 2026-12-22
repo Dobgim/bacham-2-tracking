@@ -152,7 +152,7 @@ export default function TrackPage() {
 
   return (
     <div id="pxl-main" className="tjt tjt-page">
-      <section className="tjt-hero">
+      <section className="tjt-hero tjt-hero--photo" style={{ '--hero-img': 'url(/uploads/2026/12/banners/track.webp)' }}>
         <span className="tjt-hero__stripe" aria-hidden="true" />
         <div className="tjt-container">
           <nav className="tjt-crumbs" aria-label="Breadcrumb">
