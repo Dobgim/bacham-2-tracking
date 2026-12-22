@@ -136,3 +136,40 @@ body {
   text-transform: none;
   letter-spacing: normal;
 }
+
+/* Home hero: calmer colours. The truck photo is bright on the right (white
+   trailers, green grass) and the buttons were pure red / pure white, so the
+   photo gets a navy overlay and the buttons use deeper tones. Hero only. */
+.elementor-18 .elementor-element.elementor-element-3faa206 {
+  --primary-color: #B3121B;
+  background-image:
+    linear-gradient(90deg, rgba(9, 14, 44, 0.72) 0%, rgba(9, 14, 44, 0.55) 45%, rgba(9, 14, 44, 0.62) 100%),
+    url("/uploads/2026/03/global-parcel-xpress-hero-trucks.webp") !important;
+  background-color: #0b1030;
+}
+.elementor-18 .elementor-element.elementor-element-3faa206 .before-button svg path,
+.elementor-18 .elementor-element.elementor-element-3faa206 .after-button svg path {
+  fill: #B3121B;
+}
+.elementor-18 .elementor-element.elementor-element-0db4054 .pxl-heading .pxl-item--title {
+  color: #F1F3F8;
+  -webkit-text-stroke-color: #F1F3F8;
+}
+.elementor-18 .elementor-element.elementor-element-dc7ee80 .pxl-text-editor p,
+.elementor-18 .elementor-element.elementor-element-9bbe48d .pxl-text-editor p {
+  color: rgba(241, 243, 248, 0.85);
+}
+/* "Request a Quote": soft grey-blue instead of pure white. */
+.elementor-18 .elementor-element.elementor-element-caefa54 .pxl-button .btn {
+  background-color: #DCE1EC;
+}
+.elementor-18 .elementor-element.elementor-element-caefa54 .pxl-button .btn .before-button svg path,
+.elementor-18 .elementor-element.elementor-element-caefa54 .pxl-button .btn .after-button svg path {
+  fill: #DCE1EC;
+}
+.elementor-18 .elementor-element.elementor-element-caefa54 .pxl-button .btn .before-button:before,
+.elementor-18 .elementor-element.elementor-element-caefa54 .pxl-button .btn .before-button:after,
+.elementor-18 .elementor-element.elementor-element-caefa54 .pxl-button .btn .after-button:before,
+.elementor-18 .elementor-element.elementor-element-caefa54 .pxl-button .btn .after-button:after {
+  background-color: #DCE1EC;
+}
