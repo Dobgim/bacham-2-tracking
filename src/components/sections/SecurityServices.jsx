@@ -1,4 +1,5 @@
 import './securityServices.css';
+import { SUPPORT_PHONE, SUPPORT_PHONE_TEL } from '../../lib/config.js';
 
 const PHOTO_NOTE = 'Illustrative stock photography from Pexels. The people pictured are not affiliated with Global Parcel Xpress.';
 
@@ -74,6 +75,11 @@ export default function SecurityServices() {
             </p>
             <div className="security-contact">
               <a className="security-button" href="/contact">Contact Us Today</a>
+              <span className="security-contact__phone" aria-hidden="true">☎</span>
+              <span>
+                <span className="security-contact__label">Call for help</span>
+                <a href={SUPPORT_PHONE_TEL}>{SUPPORT_PHONE}</a>
+              </span>
               <span>
                 <span className="security-contact__label">Email for help</span>
                 <a href="mailto:support@globalparcelxpress.com">support@globalparcelxpress.com</a>

@@ -18,6 +18,7 @@ import { POLICIES } from '../data/policies.js';
 import { getPublicSettings } from '../lib/publicApi.js';
 import './trackPage.css';
 import './pages.css';
+import { SUPPORT_PHONE, SUPPORT_PHONE_TEL } from '../lib/config.js';
 
 /*
  * The website's inner pages (hand-written - not regenerated): /about,
@@ -346,6 +347,12 @@ export function ContactPage() {
       ),
     },
     {
+      title: 'Call us',
+      body: <a href={SUPPORT_PHONE_TEL}>{SUPPORT_PHONE}</a>,
+      note: 'Monday – Saturday, 7:30 – 17:30.',
+      icon: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
+    },
+    {
       title: 'Visit us',
       body: <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer">{address}</a>,
       note: 'Sunday and public holidays: closed.',
@@ -469,6 +476,7 @@ export function PoliciesPage() {
             <div className="tjp-policies__help">
               <strong>Questions about a charge or refund?</strong>
               <span>Our customer service team is happy to help.</span>
+              <a href={SUPPORT_PHONE_TEL}>{SUPPORT_PHONE}</a>
               <a href="mailto:support@globalparcelxpress.com">support@globalparcelxpress.com</a>
             </div>
           </nav>

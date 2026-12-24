@@ -198,3 +198,34 @@ body {
 .elementor-5445 .elementor-element.elementor-element-2210b88 .pxl-icon1 .pxl-icon-label a:hover {
   text-decoration: underline;
 }
+
+/* Request a Quote band: phone + email as plain text links, one per line
+   (the theme styles every link in this icon list as a 63px round icon). */
+.elementor-18 .elementor-element.elementor-element-c319d26 .pxl-icon-label {
+  text-transform: none;
+}
+.elementor-18 .elementor-element.elementor-element-c319d26 .pxl-icon1 .pxl-icon-label a,
+.elementor-18 .elementor-element.elementor-element-c319d26 .pxl-icon1 .pxl-icon-label a:hover {
+  display: block;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: none;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  white-space: nowrap;
+}
+.elementor-18 .elementor-element.elementor-element-c319d26 .pxl-icon1 .pxl-icon-label a:hover {
+  text-decoration: underline;
+}
+
+/* Security section: keep the phone number on one line. */
+.security-contact a:not(.security-button) {
+  white-space: nowrap;
+}

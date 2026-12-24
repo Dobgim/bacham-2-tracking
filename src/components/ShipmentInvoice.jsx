@@ -3,6 +3,7 @@ import QRCode from 'qrcode';
 import JsBarcode from 'jsbarcode';
 import { computeInvoice, formatMoney } from '../admin/invoice.js';
 import './shipmentInvoice.css';
+import { SUPPORT_PHONE } from '../lib/config.js';
 
 /*
  * The shipment invoice on the public tracking page (hand-written). Built from
@@ -137,7 +138,7 @@ export default function ShipmentInvoice({ shipment: s, invoice, company = {} }) 
     ['Contents', s.packageDescription],
   ].filter(([, v]) => v);
 
-  const companyLines = [company.companyAddress, company.companyEmail, siteUrl(company).replace(/^https?:\/\//, '')].filter(Boolean);
+  const companyLines = [company.companyAddress, SUPPORT_PHONE, company.companyEmail, siteUrl(company).replace(/^https?:\/\//, '')].filter(Boolean);
   const payStatus = hasCharges ? t.status : '';
   const payKey = payStatus.toLowerCase().replace(/\s+/g, '-');
 
@@ -326,7 +327,7 @@ export default function ShipmentInvoice({ shipment: s, invoice, company = {} }) 
             <span>
               Thank you for shipping with <strong>{companyName}</strong>.
             </span>
-            <span>{company.companyEmail || 'support@globalparcelxpress.com'}</span>
+            <span>{SUPPORT_PHONE}  ·  {company.companyEmail || 'support@globalparcelxpress.com'}</span>
           </footer>
         </article>
       </div>

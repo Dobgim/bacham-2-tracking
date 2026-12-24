@@ -3,6 +3,7 @@ import ShipmentResult, { formatDate } from './ShipmentResult.jsx';
 import { getPublicSettings, getShipmentInvoice, trackShipment } from '../lib/publicApi.js';
 import ShipmentInvoice from './ShipmentInvoice.jsx';
 import './trackPage.css';
+import { SUPPORT_PHONE, SUPPORT_PHONE_TEL } from '../lib/config.js';
 
 /*
  * The /track page (hand-written - not regenerated). Every "Tracking" /
@@ -217,7 +218,8 @@ export default function TrackPage() {
             <strong>No shipment found</strong>
             <span>
               We couldn't find a shipment with the tracking number “{code.toUpperCase()}”. Please check the number and try again,
-              or email our support team at <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.
+              or contact our support team on <a href={SUPPORT_PHONE_TEL}>{SUPPORT_PHONE}</a> or at{' '}
+              <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.
             </span>
           </div>
         )}

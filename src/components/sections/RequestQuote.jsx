@@ -1,3 +1,4 @@
+import { SUPPORT_PHONE, SUPPORT_PHONE_TEL } from '../../lib/config.js';
 export default function RequestQuote() {
   return (
     <div
@@ -374,7 +375,10 @@ export default function RequestQuote() {
                     </svg>
                   </a>
                   {" "}
-                  <a className="pxl-icon-label" href="mailto:support@globalparcelxpress.com">support@globalparcelxpress.com</a>
+                  <span className="pxl-icon-label">
+                    <a href={SUPPORT_PHONE_TEL} style={{ color: 'inherit' }}>{SUPPORT_PHONE}</a>{' '}
+                    <a href="mailto:support@globalparcelxpress.com" style={{ color: 'inherit' }}>support@globalparcelxpress.com</a>
+                  </span>
                 </div>
               </div>
             </div>

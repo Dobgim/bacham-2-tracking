@@ -1,3 +1,4 @@
+import { SUPPORT_PHONE, SUPPORT_PHONE_TEL } from '../lib/config.js';
 export default function SidePanel() {
   return (
     <div className="pxl-hidden-panel-popup pxl-hidden-template-6538 pxl-pos-right">
@@ -119,7 +120,7 @@ export default function SidePanel() {
                         </div>
                         <div className="content-right">
                           <h5 className="pxl-item--title el-empty">Contact Us</h5>
-                          <p className="pxl-item--description">support@globalparcelxpress.com</p>
+                          <p className="pxl-item--description">{SUPPORT_PHONE} support@globalparcelxpress.com</p>
                         </div>
                       </div>
                     </div>

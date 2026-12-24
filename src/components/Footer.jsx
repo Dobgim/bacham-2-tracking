@@ -1,3 +1,4 @@
+import { SUPPORT_PHONE, SUPPORT_PHONE_TEL } from '../lib/config.js';
 export default function Footer() {
   return (
     <footer id="pxl-footer-elementor" className="pxl-footer-show">
@@ -315,6 +316,23 @@ export default function Footer() {
                   data-element_type="container"
                   data-e-type="container"
                 >
+                  <div
+                    className="elementor-element elementor-element-5bddbd1 pxl-none overflow-visible elementor-widget elementor-widget-pxl_text_editor"
+                    data-id="5bddbd1"
+                    data-element_type="widget"
+                    data-e-type="widget"
+                    data-widget_type="pxl_text_editor.default"
+                  >
+                    <div className="elementor-widget-container">
+                      <div className="pxl-text-editor underline ">
+                        <div className="pxl-item--inner  " data-wow-delay="ms">
+                          <p>
+                            <a href={SUPPORT_PHONE_TEL}>{SUPPORT_PHONE}</a>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                   <div
                     className="elementor-element elementor-element-5e6caa0 pxl-none overflow-visible elementor-widget elementor-widget-pxl_text_editor"
                     data-id="5e6caa0"

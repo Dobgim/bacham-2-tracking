@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { loadTawk, openTawkChat } from '../lib/tawk.js';
+import { SUPPORT_PHONE, SUPPORT_PHONE_TEL } from '../lib/config.js';
 
 /**
  * The floating "Track & Help" support widget.
@@ -99,6 +100,16 @@ export default function ContactWidget() {
               </span>
             </div>
           </button>
+
+          <a className="alxw-opt" href={SUPPORT_PHONE_TEL} role="menuitem" onClick={() => toggle(false)}>
+            <svg viewBox="0 0 24 24" fill="#11194E">
+              <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+            </svg>
+            <div className="alxw-opt-t">
+              <strong>Call Us</strong>
+              <span>{SUPPORT_PHONE}</span>
+            </div>
+          </a>
 
           <a className="alxw-opt" href="mailto:support@globalparcelxpress.com" role="menuitem" onClick={() => toggle(false)}>
             <svg viewBox="0 0 24 24" fill="#11194E">
